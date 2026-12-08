@@ -3,7 +3,7 @@ import "./header.css";
 
 export default function Header() {
   return (
-    <nav className="header">
+    <nav className="header full-bleed">
       <li>
         <NavLink to="/" className={({ isActive }) => (isActive ? "active" : "")}>
           Movies
