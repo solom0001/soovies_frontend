@@ -3,8 +3,10 @@ import { useOutletContext } from "react-router";
 
 const Movie = () => {
   const { id } = useParams();
-  const { movies } = useOutletContext();
-  const movie = movies.find((movie) => movie.id === Number(id));
+
+  const outletContext = useOutletContext();
+
+  const movie = outletContext.fetchData.find((movie) => movie.id === Number(id));
 
   if (!movie) {
     return <p>Movie not found.</p>;
@@ -13,9 +15,9 @@ const Movie = () => {
   return (
     <>
       <h1>Movie</h1>
-      <h2>Movie name:{movie.title}</h2>
-      <h2>yeare:{movie.year}</h2>
-      <h2>runtime:{movie.runtime}</h2>
+      <h2>Movie name:{movie.Movie}</h2>
+      <h2>year:{movie.Release}</h2>
+      <h2>runtime:{movie.Duration}</h2>
     </>
   );
 };
