@@ -3,22 +3,32 @@ import "./header.css";
 
 export default function Header() {
   return (
-    <nav className="header full-bleed">
-      <li>
-        <NavLink to="/" className={({ isActive }) => (isActive ? "active" : "")}>
-          Movies
-        </NavLink>
-      </li>
-      <li>
-        <NavLink to="/publishers" className={({ isActive }) => (isActive ? "active" : "")}>
-          Publishers
-        </NavLink>
-      </li>
-      <li>
-        <NavLink to="/users" className={({ isActive }) => (isActive ? "active" : "")}>
-          Users
-        </NavLink>
-      </li>
-    </nav>
+    <header className="header full-bleed">
+      <Link to="/" className="logo">
+        SOOvies
+      </Link>
+
+      <nav className="navigation">
+        <ul>
+          <li>
+            <NavLink to="/" end>
+              Movies
+            </NavLink>
+          </li>
+
+          <li>
+            <NavLink to="/publishers">Publishers</NavLink>
+          </li>
+
+          <li>
+            <NavLink to="/genres">Genres</NavLink>
+          </li>
+
+          <li>
+            <NavLink to="/users">Users</NavLink>
+          </li>
+        </ul>
+      </nav>
+    </header>
   );
 }

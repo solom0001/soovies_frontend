@@ -1,4 +1,5 @@
 import { useOutletContext, Link } from "react-router";
+import PageHeader from "../../components/PageHeader/PageHeader";
 import { useEffect } from "react";
 import MoviesList from "../../components/UtilityComponents/MoviesList";
 import Search from "../../components/UtilityComponents/Search";
@@ -15,7 +16,7 @@ const Movies = () => {
   return (
     <>
       <div className="flex flex-col gap-8">
-        <h2>Movies page</h2>
+        <PageHeader title="Movies" buttonText="+ Add movie" />
         <div className="flex gap-4">
           <Search />
           <Filter />
