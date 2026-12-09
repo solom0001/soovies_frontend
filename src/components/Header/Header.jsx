@@ -3,7 +3,7 @@ import "./header.css";
 
 export default function Header() {
   return (
-    <header className="header">
+    <header className="header full-bleed">
       <Link to="/" className="logo">
         SOOvies
       </Link>

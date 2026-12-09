@@ -1,25 +1,60 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
 import { useOutletContext, Link } from "react-router";
 import { Outlet } from "react-router";
-import Header from "../src/components/Header/Header.jsx";
+import Header from "./components/Header/Header.jsx";
+import FetchUrl from "./path.js";
 
-const movies = [
-  { id: 1, title: "Inception", year: 2010, runtime: 148, directorId: 1 },
-  { id: 2, title: "Interstellar", year: 2014, runtime: 169, directorId: 3 },
-  { id: 3, title: "The Dark Knight", year: 2008, runtime: 152, directorId: 1 },
-  { id: 4, title: "Batman Begins", year: 2005, runtime: 140, directorId: 1 },
-  { id: 5, title: "The Dark Knight Rises", year: 2012, runtime: 164, directorId: 1 },
-  { id: 6, title: "Dunkirk", year: 2017, runtime: 106, directorId: 1 },
-  { id: 7, title: "Tenet", year: 2020, runtime: 150, directorId: 1 },
-  { id: 8, title: "The Matrix", year: 1999, runtime: 136, directorId: 1 },
-];
+function parseResponse(data) {
+  return Array.isArray(data) ? data : (data.items ?? []);
+}
 
 function App() {
+  const [movieData, setMovieData] = useState([]);
+  const [path, setPath] = useState("/movies");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function fetchData() {
+      setLoading(true);
+      setError(null);
+
+      try {
+        const url = new FetchUrl("http://localhost:3000", path).createUrl();
+        const response = await fetch(url, { signal: controller.signal });
+
+        if (!response.ok) {
+          throw new Error(`Request failed (${response.status})`);
+        }
+
+        const data = await response.json();
+
+        setMovieData(parseResponse(data));
+      } catch (err) {
+        if (err.name !== "AbortError") {
+          setError(err.message);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    fetchData();
+
+    return () => controller.abort();
+  }, [path]);
+
   return (
     <>
       <Header />
-      <Outlet context={{ movies: movies }} />
+      <div className="content-grid">
+        <Outlet context={{ fetchData: movieData, loading, error, setPath }} />
+      </div>
     </>
   );
 }
