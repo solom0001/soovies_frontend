@@ -1,5 +1,8 @@
 import { useOutletContext, Link } from "react-router";
 import { useEffect } from "react";
+import MoviesList from "../../components/UtilityComponents/MoviesList";
+import Search from "../../components/UtilityComponents/Search";
+import Filter from "../../components/UtilityComponents/Filter";
 
 const Movies = () => {
   const { fetchData, loading, error, setPath } = useOutletContext();
@@ -11,15 +14,14 @@ const Movies = () => {
   // console.log("these are the movies:", movies);
   return (
     <>
-      <h2>Home/Movies page</h2>
-      <ul>
-        {fetchData.map((movie) => (
-          <li key={movie.id} className="flex flex-row gap-3 justify-center">
-            <h3>{movie.Movie}</h3>
-            <Link to={`/movies/${movie.id}`}>:se mere</Link>
-          </li>
-        ))}
-      </ul>
+      <div className="flex flex-col gap-8">
+        <h2>Movies page</h2>
+        <div className="flex gap-4">
+          <Search />
+          <Filter />
+        </div>
+        <MoviesList fetchData={fetchData} col={2} />
+      </div>
     </>
   );
 };
