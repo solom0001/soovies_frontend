@@ -1,11 +1,12 @@
 import { useOutletContext, Link } from "react-router";
+import PageHeader from "../../components/PageHeader/PageHeader";
 
 const Movies = () => {
   const outletContext = useOutletContext();
 
   return (
     <>
-      <h2>Home/Movies page</h2>
+      <PageHeader title="Movies" buttonText="+ Add movie" />
       <ul>
         {outletContext.movies.map((movie) => (
           <li key={movie.id} className="flex flex-row gap-3 justify-center">
