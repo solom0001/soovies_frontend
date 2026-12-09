@@ -1,4 +1,6 @@
-const MoviesList = ({ movies }) => {
+import { Link } from "react-router";
+
+const MoviesList = ({ fetchData }) => {
   return (
     <div className="w-full bg-[#252525]">
       <div
@@ -13,15 +15,21 @@ const MoviesList = ({ movies }) => {
         <p>Rating</p>
         <p>Actions</p>
       </div>
-
-      <div className="grid grid-cols-6 gap-4 h-[55px] items-center border-b border-[#252525] bg-[#191919] text-white [&>p]:text-left [&>p]:pl-4">
-        <p>Inception</p>
-        <p>Wallmart</p>
-        <p>2010</p>
-        <p>148 min</p>
-        <p>8.5</p>
-        <p>Actions</p>
-      </div>
+      {fetchData.map((movie) => (
+        <Link to={`/movies/${movie.id}`}>
+          <div
+            className="grid grid-cols-6 gap-4 h-[55px] items-center 
+          border-b border-[#252525] bg-[#191919] text-white [&>p]:text-left [&>p]:pl-4"
+          >
+            <p className="truncate">{movie.Movie}</p>
+            <p>{movie.Publisher}</p>
+            <p>{movie.Release}</p>
+            <p>{movie.Duration} min</p>
+            <p>8.5</p>
+            <p>Actions</p>
+          </div>
+        </Link>
+      ))}
     </div>
   );
 };
