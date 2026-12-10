@@ -1,4 +1,3 @@
-
 import { useOutletContext, Link, useSearchParams } from "react-router";
 import PageHeader from "../../components/PageHeader/PageHeader";
 import { useEffect } from "react";
@@ -15,7 +14,6 @@ const Movies = () => {
 
   const page = Math.max(1, Number(searchParams.get("page")) || 1);
 
-  // Fetch movies whenever the page changes
   useEffect(() => {
     setPath(`/movies?amount=10&page=${page}`);
   }, [page, setPath]);
@@ -30,25 +28,23 @@ const Movies = () => {
           <Search />
           <Filter />
         </div>
-        <MoviesList fetchData={fetchData} col={2} />
+        {loading ? (
+          <p>Loading movies...</p>
+        ) : error ? (
+          <p>{error}</p>
+        ) : (
+          <>
+            <MoviesList fetchData={fetchData} />
+
+            <Pagination
+              page={page}
+              setSearchParams={setSearchParams}
+              hasNextPage={hasNextPage}
+            />
+          </>
+        )}
       </div>
-
-      {loading ? (
-        <p>Loading movies...</p>
-      ) : error ? (
-        <p>{error}</p>
-      ) : (
-        <>
-          <MoviesList fetchData={fetchData} />
-
-          <Pagination
-            page={page}
-            setSearchParams={setSearchParams}
-            hasNextPage={hasNextPage}
-          />
-        </>
-      )}
-    </div>
+    </>
   );
 };
 
