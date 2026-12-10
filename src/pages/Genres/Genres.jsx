@@ -1,9 +1,10 @@
 import Header from "../../components/Header/Header";
+import PageHeader from "../../components/PageHeader/PageHeader";
 
 const Genres = () => {
   return (
     <>
-      <h2>Genres page</h2>
+      <PageHeader title="Genres" buttonText="+ Add genre" />
     </>
   );
 };

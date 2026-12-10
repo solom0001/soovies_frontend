@@ -1,5 +1,6 @@
 import { useOutletContext, useSearchParams } from "react-router";
 import { useEffect } from "react";
+import PageHeader from "../../components/PageHeader/PageHeader";
 import UsersList from "../../components/UtilityComponents/UsersList";
 import Pagination from "../../components/UtilityComponents/Pagination";
 
@@ -19,21 +20,17 @@ const Users = () => {
   return (
     <>
       <div className="flex flex-col gap-8">
-        <h2>User page</h2>
+        <PageHeader title="Users" buttonText="+ Add user" />
 
         {loading ? (
-          <p>Loading movies...</p>
+          <p>Loading users...</p>
         ) : error ? (
           <p>{error}</p>
         ) : (
           <>
             <UsersList fetchData={fetchData} />
 
-            <Pagination
-              page={page}
-              setSearchParams={setSearchParams}
-              hasNextPage={hasNextPage}
-            />
+            <Pagination page={page} setSearchParams={setSearchParams} hasNextPage={hasNextPage} />
           </>
         )}
       </div>

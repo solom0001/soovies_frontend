@@ -17,7 +17,6 @@ const Publisher = () => {
       <h1>Publisher</h1>
       <h2>publisher name:{publisher.Publisher}</h2>
       <h2>year:{publisher.country}</h2>
-      
     </>
   );
 };
