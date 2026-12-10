@@ -1,28 +1,42 @@
-import { useOutletContext, Link } from "react-router";
+import { useOutletContext, useSearchParams } from "react-router";
 import { useEffect } from "react";
+import PublishersList from "../../components/UtilityComponents/PublishersList";
+import Pagination from "../../components/UtilityComponents/Pagination";
 
 const Publishers = () => {
   const { fetchData, loading, error, setPath } = useOutletContext();
 
-  useEffect(() => {
-    setPath("/publishers");
-  }, [setPath]);
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  // console.log("these are the Publishers:", Publishers);
+  const page = Math.max(1, Number(searchParams.get("page")) || 1);
+
+  useEffect(() => {
+    setPath(`/publishers?amount=10&page=${page}`);
+  }, [page, setPath]);
+
+  const hasNextPage = fetchData.length === 10;
+
   return (
     <>
-      <h2>Publishers page</h2>
-      <ul>
-        {fetchData.map((publisher) => (
-          <li key={publisher.id} className="flex flex-row gap-5 justify-center">
-            <span className=" flex flex-row gap-2">
-              <h3>{publisher.Publisher}</h3>
-              <h3>{publisher.country}</h3>
-            </span>
-            <Link to={`/publishers/${publisher.id}`}>:se mere</Link>
-          </li>
-        ))}
-      </ul>
+      <div className="flex flex-col gap-8">
+        <h2>User page</h2>
+
+        {loading ? (
+          <p>Loading movies...</p>
+        ) : error ? (
+          <p>{error}</p>
+        ) : (
+          <>
+            <PublishersList fetchData={fetchData} />
+
+            <Pagination
+              page={page}
+              setSearchParams={setSearchParams}
+              hasNextPage={hasNextPage}
+            />
+          </>
+        )}
+      </div>
     </>
   );
 };

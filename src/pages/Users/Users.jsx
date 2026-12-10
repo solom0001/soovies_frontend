@@ -1,26 +1,42 @@
-import { useOutletContext, Link } from "react-router";
+import { useOutletContext, useSearchParams } from "react-router";
 import { useEffect } from "react";
+import UsersList from "../../components/UtilityComponents/UsersList";
+import Pagination from "../../components/UtilityComponents/Pagination";
 
 const Users = () => {
   const { fetchData, loading, error, setPath } = useOutletContext();
 
-  useEffect(() => {
-    setPath("/users");
-  }, [setPath]);
+  const [searchParams, setSearchParams] = useSearchParams();
 
+  const page = Math.max(1, Number(searchParams.get("page")) || 1);
+
+  useEffect(() => {
+    setPath(`/users?amount=10&page=${page}`);
+  }, [page, setPath]);
+
+  const hasNextPage = fetchData.length === 10;
 
   return (
     <>
-      <h2>Users page</h2>
-      <ul>
-        {fetchData.map((user) => (
-          <li key={user.id} className="flex flex-row gap-5 justify-center">
-            <h3>{user.user_name}</h3>
-            <h3>{user.email}</h3>
-            <Link to={`/users/${user.id}`}>:se mere</Link>
-          </li>
-        ))}
-      </ul>
+      <div className="flex flex-col gap-8">
+        <h2>User page</h2>
+
+        {loading ? (
+          <p>Loading movies...</p>
+        ) : error ? (
+          <p>{error}</p>
+        ) : (
+          <>
+            <UsersList fetchData={fetchData} />
+
+            <Pagination
+              page={page}
+              setSearchParams={setSearchParams}
+              hasNextPage={hasNextPage}
+            />
+          </>
+        )}
+      </div>
     </>
   );
 };
