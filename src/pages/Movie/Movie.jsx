@@ -1,5 +1,6 @@
 import { useParams } from "react-router";
 import { useOutletContext } from "react-router";
+import Details from "../../components/UtilityComponents/DetailsComp";
 
 const Movie = () => {
   const { id } = useParams();
@@ -14,10 +15,7 @@ const Movie = () => {
 
   return (
     <>
-      <h1>Movie</h1>
-      <h2>Movie name:{movie.Movie}</h2>
-      <h2>year:{movie.Release}</h2>
-      <h2>runtime:{movie.Duration}</h2>
+      <Details fetchData={movie} />
     </>
   );
 };

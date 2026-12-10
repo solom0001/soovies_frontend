@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes, Link } from "react-router";
 import "./index.css";
 import App from "./App.jsx";
-import Movie from "./pages/Movie/movie.jsx";
+import Movie from "./pages/Movie/Movie.jsx";
 import Publisher from "./pages/Publisher/Publisher.jsx";
 import Publishers from "./pages/Publishers/Publishers.jsx";
 import Genres from "./pages/Genres/Genres.jsx";
