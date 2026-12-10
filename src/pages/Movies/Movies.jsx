@@ -1,4 +1,6 @@
-import { useOutletContext, useSearchParams } from "react-router";
+
+import { useOutletContext, Link, useSearchParams } from "react-router";
+import PageHeader from "../../components/PageHeader/PageHeader";
 import { useEffect } from "react";
 
 import MoviesList from "../../components/UtilityComponents/MoviesList";
@@ -21,12 +23,14 @@ const Movies = () => {
   const hasNextPage = fetchData.length === 10;
 
   return (
-    <div className="flex flex-col gap-8">
-      <h2>Movies page</h2>
-
-      <div className="flex gap-4">
-        <Search />
-        <Filter />
+    <>
+      <div className="flex flex-col gap-8">
+        <PageHeader title="Movies" buttonText="+ Add movie" />
+        <div className="flex gap-4">
+          <Search />
+          <Filter />
+        </div>
+        <MoviesList fetchData={fetchData} col={2} />
       </div>
 
       {loading ? (
