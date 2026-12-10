@@ -1,5 +1,6 @@
 import { useOutletContext, Link } from "react-router";
 import { useEffect } from "react";
+import PageHeader from "../../components/PageHeader/PageHeader";
 
 const Publishers = () => {
   const { fetchData, loading, error, setPath } = useOutletContext();
@@ -11,7 +12,7 @@ const Publishers = () => {
   // console.log("these are the Publishers:", Publishers);
   return (
     <>
-      <h2>Publishers page</h2>
+      <PageHeader title="Publishers" buttonText="+ Add publisher" />
       <ul>
         {fetchData.map((publisher) => (
           <li key={publisher.id} className="flex flex-row gap-5 justify-center">

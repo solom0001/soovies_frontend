@@ -1,5 +1,6 @@
 import { useOutletContext, Link } from "react-router";
 import { useEffect } from "react";
+import PageHeader from "../../components/PageHeader/PageHeader";
 
 const Users = () => {
   const { fetchData, loading, error, setPath } = useOutletContext();
@@ -8,10 +9,9 @@ const Users = () => {
     setPath("/users");
   }, [setPath]);
 
-
   return (
     <>
-      <h2>Users page</h2>
+      <PageHeader title="Users" buttonText="+ Add user" />
       <ul>
         {fetchData.map((user) => (
           <li key={user.id} className="flex flex-row gap-5 justify-center">
