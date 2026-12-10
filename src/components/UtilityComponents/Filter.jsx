@@ -2,8 +2,8 @@ const Filter = () => {
   return (
     <>
       <select
-        className="
-        w-[250px] h-[48px] border-[1px] border-[#343434] bg-[#191919] text-[20px] px-2"
+        className="hover:cursor-pointer
+        w-[250px] h-[48px] border-[1px] border-(--border) bg-(--card-bg) text-[20px] px-2"
         id="genre"
         name="genre"
       >
