@@ -16,7 +16,7 @@ const MoviesList = ({ fetchData }) => {
         <p>Actions</p>
       </div>
       {fetchData.map((movie) => (
-        <Link to={`/movies/${movie.id}`}>
+        <Link key={movie.id} to={`/movies/${movie.id}`}>
           <div
             className="hover:bg-(--text-h) transition-all duration-150
             grid grid-cols-6 gap-4 h-[55px] items-center 
