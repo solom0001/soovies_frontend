@@ -1,18 +1,27 @@
-import { useOutletContext, Link } from "react-router";
+
+import { useOutletContext, Link, useSearchParams } from "react-router";
 import PageHeader from "../../components/PageHeader/PageHeader";
 import { useEffect } from "react";
+
 import MoviesList from "../../components/UtilityComponents/MoviesList";
 import Search from "../../components/UtilityComponents/Search";
 import Filter from "../../components/UtilityComponents/Filter";
+import Pagination from "../../components/UtilityComponents/Pagination";
 
 const Movies = () => {
   const { fetchData, loading, error, setPath } = useOutletContext();
 
-  useEffect(() => {
-    setPath("/movies");
-  }, [setPath]);
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  // console.log("these are the movies:", movies);
+  const page = Math.max(1, Number(searchParams.get("page")) || 1);
+
+  // Fetch movies whenever the page changes
+  useEffect(() => {
+    setPath(`/movies?amount=10&page=${page}`);
+  }, [page, setPath]);
+
+  const hasNextPage = fetchData.length === 10;
+
   return (
     <>
       <div className="flex flex-col gap-8">
@@ -23,7 +32,23 @@ const Movies = () => {
         </div>
         <MoviesList fetchData={fetchData} col={2} />
       </div>
-    </>
+
+      {loading ? (
+        <p>Loading movies...</p>
+      ) : error ? (
+        <p>{error}</p>
+      ) : (
+        <>
+          <MoviesList fetchData={fetchData} />
+
+          <Pagination
+            page={page}
+            setSearchParams={setSearchParams}
+            hasNextPage={hasNextPage}
+          />
+        </>
+      )}
+    </div>
   );
 };
 

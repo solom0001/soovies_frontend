@@ -2,11 +2,11 @@ import { Link } from "react-router";
 
 const MoviesList = ({ fetchData }) => {
   return (
-    <div className="w-full bg-[#252525]">
+    <div className="w-full bg-(--border)">
       <div
         className="
-      grid grid-cols-6 h-[55px] items-center gap-4 border-b border-[#252525] text-white font-semibold
-      bg-[#252525] [&>p]:text-[20px] [&>p]:text-left [&>p]:pl-4"
+      grid grid-cols-6 h-[55px] items-center gap-4 border-b border-(--border) font-semibold
+      bg-(--border) [&>p]:text-[20px] [&>p]:text-left [&>p]:pl-4"
       >
         <p>Title</p>
         <p>Publisher</p>
@@ -18,8 +18,9 @@ const MoviesList = ({ fetchData }) => {
       {fetchData.map((movie) => (
         <Link to={`/movies/${movie.id}`}>
           <div
-            className="grid grid-cols-6 gap-4 h-[55px] items-center 
-          border-b border-[#252525] bg-[#191919] text-white [&>p]:text-left [&>p]:pl-4"
+            className="hover:bg-(--text-h) transition-all duration-150
+            grid grid-cols-6 gap-4 h-[55px] items-center 
+          border-b border-(--border) bg-(--card-bg) text-white [&>p]:text-left [&>p]:pl-4"
           >
             <p className="truncate">{movie.Movie}</p>
             <p>{movie.Publisher}</p>

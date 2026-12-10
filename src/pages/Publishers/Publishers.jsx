@@ -1,29 +1,39 @@
-import { useOutletContext, Link } from "react-router";
+import { useOutletContext, useSearchParams } from "react-router";
 import { useEffect } from "react";
 import PageHeader from "../../components/PageHeader/PageHeader";
+import PublishersList from "../../components/UtilityComponents/PublishersList";
+import Pagination from "../../components/UtilityComponents/Pagination";
 
 const Publishers = () => {
   const { fetchData, loading, error, setPath } = useOutletContext();
 
-  useEffect(() => {
-    setPath("/publishers");
-  }, [setPath]);
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  // console.log("these are the Publishers:", Publishers);
+  const page = Math.max(1, Number(searchParams.get("page")) || 1);
+
+  useEffect(() => {
+    setPath(`/publishers?amount=10&page=${page}`);
+  }, [page, setPath]);
+
+  const hasNextPage = fetchData.length === 10;
+
   return (
     <>
-      <PageHeader title="Publishers" buttonText="+ Add publisher" />
-      <ul>
-        {fetchData.map((publisher) => (
-          <li key={publisher.id} className="flex flex-row gap-5 justify-center">
-            <span className=" flex flex-row gap-2">
-              <h3>{publisher.Publisher}</h3>
-              <h3>{publisher.country}</h3>
-            </span>
-            <Link to={`/publishers/${publisher.id}`}>:se mere</Link>
-          </li>
-        ))}
-      </ul>
+      <div className="flex flex-col gap-8">
+        <PageHeader title="Publishers" buttonText="+ Add publisher" />
+
+        {loading ? (
+          <p>Loading publishers...</p>
+        ) : error ? (
+          <p>{error}</p>
+        ) : (
+          <>
+            <PublishersList fetchData={fetchData} />
+
+            <Pagination page={page} setSearchParams={setSearchParams} hasNextPage={hasNextPage} />
+          </>
+        )}
+      </div>
     </>
   );
 };
