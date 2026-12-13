@@ -1,11 +1,38 @@
-import Header from "../../components/Header/Header";
+import { useOutletContext, useSearchParams } from "react-router";
+import { useEffect } from "react";
 import PageHeader from "../../components/PageHeader/PageHeader";
+import GenresList from "../../components/UtilityComponents/GenresList";
+import Pagination from "../../components/UtilityComponents/Pagination";
 
 const Genres = () => {
+  const { fetchData, loading, error, setPath } = useOutletContext();
+
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const page = Math.max(1, Number(searchParams.get("page")) || 1);
+
+  useEffect(() => {
+    setPath(`/genres?amount=10&page=${page}`);
+  }, [page, setPath]);
+
+  const hasNextPage = fetchData.length === 10;
+
   return (
-    <>
+    <div className="flex flex-col gap-8">
       <PageHeader title="Genres" buttonText="+ Add genre" />
-    </>
+
+      {loading ? (
+        <p>Loading genres...</p>
+      ) : error ? (
+        <p>{error}</p>
+      ) : (
+        <>
+          <GenresList fetchData={fetchData} />
+
+          <Pagination page={page} setSearchParams={setSearchParams} hasNextPage={hasNextPage} />
+        </>
+      )}
+    </div>
   );
 };
 
