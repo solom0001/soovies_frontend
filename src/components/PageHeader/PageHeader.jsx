@@ -1,5 +1,5 @@
 import Button from "../Button/Button";
-import "./pageHeader.css";
+import "./PageHeader.css";
 
 export default function PageHeader({ title, buttonText, onClick }) {
   return (
