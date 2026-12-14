@@ -1,4 +1,4 @@
-import { useOutletContext, Link, useSearchParams } from "react-router";
+import { useOutletContext, useSearchParams } from "react-router";
 import PageHeader from "../../components/PageHeader/PageHeader";
 import { useEffect } from "react";
 
@@ -13,10 +13,25 @@ const Movies = () => {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const page = Math.max(1, Number(searchParams.get("page")) || 1);
+  const search = searchParams.get("search") ?? "";
+  const genre = searchParams.get("genre") ?? "";
 
   useEffect(() => {
-    setPath(`/movies?amount=10&page=${page}`);
-  }, [page, setPath]);
+    const params = new URLSearchParams({
+      amount: "10",
+      page: String(page),
+    });
+
+    if (search) {
+      params.set("search", search);
+    }
+
+    if (genre) {
+      params.set("genre", genre);
+    }
+
+    setPath(`/movies?${params.toString()}`);
+  }, [page, search, genre, setPath]);
 
   const hasNextPage = fetchData.length === 10;
 
@@ -24,10 +39,16 @@ const Movies = () => {
     <>
       <div className="flex flex-col gap-8">
         <PageHeader title="Movies" buttonText="+ Add movie" />
+
         <div className="flex gap-4">
-          <Search />
+          <Search
+            searchParams={searchParams}
+            setSearchParams={setSearchParams}
+          />
+
           <Filter />
         </div>
+
         {loading ? (
           <p>Loading movies...</p>
         ) : error ? (
