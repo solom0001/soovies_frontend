@@ -1,25 +1,56 @@
 import { useEffect, useState } from "react";
 
-const Search = () => {
-  const [searchInput, setSearchInput] = useState();
+const Search = ({ searchParams, setSearchParams }) => {
+  const [searchInput, setSearchInput] = useState(
+    searchParams.get("search") ?? "",
+  );
+
+  // Synchronise input when URL changes.
+  useEffect(() => {
+    setSearchInput(searchParams.get("search") ?? "");
+  }, [searchParams]);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    setSearchParams((prev) => {
+      const params = new URLSearchParams(prev);
+
+      const search = searchInput.trim();
+
+      if (search) {
+        params.set("search", search);
+      } else {
+        params.delete("search");
+      }
+
+      params.delete("page");
+
+      return params;
+    });
+  };
+
   return (
-    <>
-      <form action="submit" className=" flex gap-0">
-        <input
-          className="w-[380px] h-[48px] border-[1px] border-(--border) bg-(--card-bg) text-[20px] p-2"
-          type="text"
-          placeholder="Search movies..."
-          value={searchInput}
-          onChange={(e) => setSearchInput(e.target.value)}
-        />
-        <button
-          className="hover:bg-(--text-h) transition-all duration-150
-        w-[110px] h-[48px] border-[1px] border-(--border) bg-(--card-bg) text-[20px] "
-        >
-          Search
-        </button>
-      </form>
-    </>
+    <form onSubmit={handleSubmit} className="flex gap-0">
+      <input
+        className="w-[380px] h-[48px] border-[1px] border-(--border) bg-(--card-bg) text-[20px] p-2"
+        type="text"
+        placeholder="Search movies..."
+        value={searchInput}
+        onChange={(e) => setSearchInput(e.target.value)}
+      />
+
+      <button
+        type="submit"
+        className="
+          hover:bg-(--text-h) transition-all duration-150
+          w-[110px] h-[48px] border-[1px] border-(--border)
+          bg-(--card-bg) text-[20px]
+        "
+      >
+        Search
+      </button>
+    </form>
   );
 };
 

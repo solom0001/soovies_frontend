@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import PageHeader from "../../components/PageHeader/PageHeader";
 import UsersList from "../../components/UtilityComponents/UsersList";
 import Pagination from "../../components/UtilityComponents/Pagination";
+import Search from "../../components/UtilityComponents/Search";
 
 const Users = () => {
   const { fetchData, loading, error, setPath } = useOutletContext();
@@ -10,10 +11,20 @@ const Users = () => {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const page = Math.max(1, Number(searchParams.get("page")) || 1);
+  const search = searchParams.get("search") ?? "";
 
   useEffect(() => {
-    setPath(`/users?amount=10&page=${page}`);
-  }, [page, setPath]);
+    const params = new URLSearchParams({
+      amount: "10",
+      page: String(page),
+    });
+
+    if (search) {
+      params.set("search", search);
+    }
+
+    setPath(`/users?${params.toString()}`);
+  }, [page, search, setPath]);
 
   const hasNextPage = fetchData.length === 10;
 
@@ -21,6 +32,8 @@ const Users = () => {
     <>
       <div className="flex flex-col gap-8">
         <PageHeader title="Users" buttonText="+ Add user" />
+
+        <Search searchParams={searchParams} setSearchParams={setSearchParams} />
 
         {loading ? (
           <p>Loading users...</p>
@@ -30,7 +43,11 @@ const Users = () => {
           <>
             <UsersList fetchData={fetchData} />
 
-            <Pagination page={page} setSearchParams={setSearchParams} hasNextPage={hasNextPage} />
+            <Pagination
+              page={page}
+              setSearchParams={setSearchParams}
+              hasNextPage={hasNextPage}
+            />
           </>
         )}
       </div>
