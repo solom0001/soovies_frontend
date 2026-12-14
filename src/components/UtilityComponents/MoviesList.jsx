@@ -26,7 +26,7 @@ const MoviesList = ({ fetchData }) => {
             <p>{movie.Publisher}</p>
             <p>{movie.Release}</p>
             <p>{movie.Duration} min</p>
-            <p>8.5</p>
+            <p>{movie.Rating || "N/A"}</p>
             <p>Actions</p>
           </div>
         </Link>

@@ -1,12 +1,16 @@
 import { Link } from "react-router";
+import Button from "../Button/Button.jsx";
 
 const Details = ({ fetchData }) => {
   return (
     <div className="w-full bg-(--bg) grid grid-cols-auto gap-10">
       <div className="flex flex-col gap-4 ">
-        <span className="w-full flex p-4 justify-between">
+        <span className="w-full flex flex-row p-4 justify-between items-center">
           <h1>{fetchData.Movie}</h1>
-          <h3>Buttons</h3>
+          <span className="flex h-fit gap-4 flex-nowrap">
+            <Button>Edit</Button>
+            <Button>Delete</Button>
+          </span>
         </span>
         <div className="grid grid-cols-2 grid-rows-[1fr_4fr] *:grid gap-5 *:subgrid *:row-span-4 p-8 bg-(--card-bg)">
           <span className="gap-4">
@@ -19,8 +23,13 @@ const Details = ({ fetchData }) => {
           </span>
           <span className="*:row-start-2">
             <ul className=" flex flex-col gap-5">
-              <li>Genres: sci-fi, Drama</li>
-              <li>Average rating:9.0/10</li>
+              <li className="flex flex-row flex-nowrap gap-2">
+                Genres:
+                {fetchData.Genres.map((genre, n) => (
+                  <p key={genre}>{`${genre}${n == fetchData.Genres.length - 1 ? "" : ","}`}</p>
+                ))}
+              </li>
+              <li>{`Average rating: ${fetchData.Rating}/10`}</li>
             </ul>
           </span>
         </div>
@@ -35,14 +44,17 @@ const Details = ({ fetchData }) => {
           <p>Rating</p>
           <p>Actions</p>
         </div>
-        <div
-          className="grid grid-cols-3 gap-4 h-[55px] items-center w-full border-b border-(--border) text-(--text)
+        {fetchData.User_Ratings.map((rating) => (
+          <div
+            key={rating.user_id}
+            className="grid grid-cols-3 gap-4 h-[55px] items-center w-full border-b border-(--border) text-(--text)
       bg-(--card-bg) [&>p]:text-[20px] [&>p]:text-center [&>p]:text-left [&>p]:pl-4 "
-        >
-          <p className="truncate">User01</p>
-          <p>9/10</p>
-          <p>Edit</p>
-        </div>
+          >
+            <p className="truncate">{`User ${rating.user_id}`}</p>
+            <p>{rating.rating}</p>
+            <p>Edit</p>
+          </div>
+        ))}
       </div>
     </div>
   );

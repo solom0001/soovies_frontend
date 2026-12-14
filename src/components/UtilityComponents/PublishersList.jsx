@@ -13,7 +13,7 @@ const PublishersList = ({ fetchData }) => {
         <p>Country</p>
       </div>
       {fetchData.map((e) => (
-        <Link to={`/publisher/${e.id}`}>
+        <Link to={`/publishers/${e.id}`}>
           <div
             className="hover:bg-(--text-h) transition-all duration-150
             grid grid-cols-[200px_1fr_1fr_minmax(0,_1fr)] gap-4 h-[55px] items-center 

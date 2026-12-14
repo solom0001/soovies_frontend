@@ -1,6 +1,10 @@
 const Pagination = ({ page, setSearchParams, hasNextPage }) => {
   const changePage = (newPage) => {
-    setSearchParams({ page: String(newPage) });
+    setSearchParams((prev) => {
+      const params = new URLSearchParams(prev);
+      params.set("page", String(newPage));
+      return params;
+    });
   };
 
   return (
