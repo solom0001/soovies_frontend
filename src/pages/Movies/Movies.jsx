@@ -1,13 +1,15 @@
 import { useOutletContext, useSearchParams } from "react-router";
 import PageHeader from "../../components/PageHeader/PageHeader";
-import { useEffect } from "react";
-
+import { useEffect, useState } from "react";
 import MoviesList from "../../components/UtilityComponents/MoviesList";
 import Search from "../../components/UtilityComponents/Search";
 import Filter from "../../components/UtilityComponents/Filter";
 import Pagination from "../../components/UtilityComponents/Pagination";
+import AddMovie from "../../components/AddMovie/AddMovie";
 
 const Movies = () => {
+  const [showAddMovie, setShowAddMovie] = useState(false);
+
   const { fetchData, loading, error, setPath } = useOutletContext();
 
   const [searchParams, setSearchParams] = useSearchParams();
@@ -38,13 +40,11 @@ const Movies = () => {
   return (
     <>
       <div className="flex flex-col gap-8">
-        <PageHeader title="Movies" buttonText="+ Add movie" />
+        <PageHeader title="Movies" buttonText="+ Add movie" onClick={() => setShowAddMovie(true)} />
 
+        {showAddMovie && <AddMovie onClose={() => setShowAddMovie(false)} />}
         <div className="flex gap-4">
-          <Search
-            searchParams={searchParams}
-            setSearchParams={setSearchParams}
-          />
+          <Search searchParams={searchParams} setSearchParams={setSearchParams} />
 
           <Filter />
         </div>
@@ -57,11 +57,7 @@ const Movies = () => {
           <>
             <MoviesList fetchData={fetchData} />
 
-            <Pagination
-              page={page}
-              setSearchParams={setSearchParams}
-              hasNextPage={hasNextPage}
-            />
+            <Pagination page={page} setSearchParams={setSearchParams} hasNextPage={hasNextPage} />
           </>
         )}
       </div>
