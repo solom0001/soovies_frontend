@@ -1,12 +1,15 @@
 import { useOutletContext, useSearchParams } from "react-router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import PageHeader from "../../components/PageHeader/PageHeader";
 import PublishersList from "../../components/UtilityComponents/PublishersList";
 import Pagination from "../../components/UtilityComponents/Pagination";
 import Search from "../../components/UtilityComponents/Search";
+import AddPublisher from "../../components/AddPublisher/AddPublisher";
 
 const Publishers = () => {
   const { fetchData, loading, error, setPath } = useOutletContext();
+
+  const [showAddPublisher, setShowAddPublisher] = useState(false);
 
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -31,7 +34,7 @@ const Publishers = () => {
   return (
     <>
       <div className="flex flex-col gap-8">
-        <PageHeader title="Publishers" buttonText="+ Add publisher" />
+        <PageHeader title="Publishers" buttonText="+ Add publisher" onClick={() => setShowAddPublisher(true)} />
 
         <Search searchParams={searchParams} setSearchParams={setSearchParams} />
 
@@ -43,14 +46,12 @@ const Publishers = () => {
           <>
             <PublishersList fetchData={fetchData} />
 
-            <Pagination
-              page={page}
-              setSearchParams={setSearchParams}
-              hasNextPage={hasNextPage}
-            />
+            <Pagination page={page} setSearchParams={setSearchParams} hasNextPage={hasNextPage} />
           </>
         )}
       </div>
+
+      {showAddPublisher && <AddPublisher onClose={() => setShowAddPublisher(false)} />}
     </>
   );
 };
