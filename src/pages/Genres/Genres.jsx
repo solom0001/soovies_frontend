@@ -1,11 +1,14 @@
 import { useOutletContext, useSearchParams } from "react-router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import PageHeader from "../../components/PageHeader/PageHeader";
 import GenresList from "../../components/UtilityComponents/GenresList";
 import Pagination from "../../components/UtilityComponents/Pagination";
+import AddGenre from "../../components/AddGenre/AddGenre";
 
 const Genres = () => {
   const { fetchData, loading, error, setPath } = useOutletContext();
+
+  const [showAddGenre, setShowAddGenre] = useState(false);
 
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -18,21 +21,25 @@ const Genres = () => {
   const hasNextPage = fetchData.length === 10;
 
   return (
-    <div className="flex flex-col gap-8">
-      <PageHeader title="Genres" buttonText="+ Add genre" />
+    <>
+      <div className="flex flex-col gap-8">
+        <PageHeader title="Genres" buttonText="+ Add genre" onClick={() => setShowAddGenre(true)} />
 
-      {loading ? (
-        <p>Loading genres...</p>
-      ) : error ? (
-        <p>{error}</p>
-      ) : (
-        <>
-          <GenresList fetchData={fetchData} />
+        {loading ? (
+          <p>Loading genres...</p>
+        ) : error ? (
+          <p>{error}</p>
+        ) : (
+          <>
+            <GenresList fetchData={fetchData} />
 
-          <Pagination page={page} setSearchParams={setSearchParams} hasNextPage={hasNextPage} />
-        </>
-      )}
-    </div>
+            <Pagination page={page} setSearchParams={setSearchParams} hasNextPage={hasNextPage} />
+          </>
+        )}
+      </div>
+
+      {showAddGenre && <AddGenre onClose={() => setShowAddGenre(false)} />}
+    </>
   );
 };
 

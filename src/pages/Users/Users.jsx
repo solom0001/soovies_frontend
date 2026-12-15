@@ -1,12 +1,15 @@
 import { useOutletContext, useSearchParams } from "react-router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import PageHeader from "../../components/PageHeader/PageHeader";
 import UsersList from "../../components/UtilityComponents/UsersList";
 import Pagination from "../../components/UtilityComponents/Pagination";
 import Search from "../../components/UtilityComponents/Search";
+import AddUser from "../../components/AddUser/AddUser";
 
 const Users = () => {
   const { fetchData, loading, error, setPath } = useOutletContext();
+
+  const [showAddUser, setShowAddUser] = useState(false);
 
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -31,7 +34,7 @@ const Users = () => {
   return (
     <>
       <div className="flex flex-col gap-8">
-        <PageHeader title="Users" buttonText="+ Add user" />
+        <PageHeader title="Users" buttonText="+ Add user" onClick={() => setShowAddUser(true)} />
 
         <Search searchParams={searchParams} setSearchParams={setSearchParams} />
 
@@ -43,14 +46,12 @@ const Users = () => {
           <>
             <UsersList fetchData={fetchData} />
 
-            <Pagination
-              page={page}
-              setSearchParams={setSearchParams}
-              hasNextPage={hasNextPage}
-            />
+            <Pagination page={page} setSearchParams={setSearchParams} hasNextPage={hasNextPage} />
           </>
         )}
       </div>
+
+      {showAddUser && <AddUser onClose={() => setShowAddUser(false)} />}
     </>
   );
 };
