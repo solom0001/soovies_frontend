@@ -6,7 +6,8 @@ import Pagination from "../../components/UtilityComponents/Pagination";
 import Search from "../../components/UtilityComponents/Search";
 
 const Users = () => {
-  const { fetchData, loading, error, setPath } = useOutletContext();
+  const { fetchData, setFetchData, loading, error, setPath } =
+    useOutletContext();
 
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -41,7 +42,14 @@ const Users = () => {
           <p>{error}</p>
         ) : (
           <>
-            <UsersList fetchData={fetchData} />
+            <UsersList
+              fetchData={fetchData}
+              onDelete={(deletedId) => {
+                setFetchData((prev) =>
+                  prev.filter((user) => user.id !== deletedId),
+                );
+              }}
+            />
 
             <Pagination
               page={page}

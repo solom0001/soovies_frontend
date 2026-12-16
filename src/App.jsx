@@ -53,7 +53,15 @@ function App() {
     <>
       <Header />
       <div className="content-grid">
-        <Outlet context={{ fetchData: movieData, loading, error, setPath }} />
+        <Outlet
+          context={{
+            fetchData: movieData,
+            loading,
+            error,
+            setPath,
+            setMovieData,
+          }}
+        />
       </div>
     </>
   );
