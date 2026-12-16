@@ -7,8 +7,7 @@ import Search from "../../components/UtilityComponents/Search";
 import AddUser from "../../components/AddUser/AddUser";
 
 const Users = () => {
-  const { fetchData, setFetchData, loading, error, setPath } =
-    useOutletContext();
+  const { fetchData, setFetchData, loading, error, setPath, refreshData } = useOutletContext();
 
   const [showAddUser, setShowAddUser] = useState(false);
 
@@ -48,9 +47,7 @@ const Users = () => {
             <UsersList
               fetchData={fetchData}
               onDelete={(deletedId) => {
-                setFetchData((prev) =>
-                  prev.filter((user) => user.id !== deletedId),
-                );
+                setFetchData((prev) => prev.filter((user) => user.id !== deletedId));
               }}
             />
 
@@ -59,7 +56,7 @@ const Users = () => {
         )}
       </div>
 
-      {showAddUser && <AddUser onClose={() => setShowAddUser(false)} />}
+      {showAddUser && <AddUser onClose={() => setShowAddUser(false)} onSuccess={refreshData} />}
     </>
   );
 };
