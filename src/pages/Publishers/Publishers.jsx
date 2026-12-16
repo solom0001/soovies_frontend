@@ -7,7 +7,7 @@ import Search from "../../components/UtilityComponents/Search";
 import AddPublisher from "../../components/AddPublisher/AddPublisher";
 
 const Publishers = () => {
-  const { fetchData, loading, error, setPath } = useOutletContext();
+  const { fetchData, loading, error, setPath, refreshData } = useOutletContext();
 
   const [showAddPublisher, setShowAddPublisher] = useState(false);
 
@@ -51,7 +51,7 @@ const Publishers = () => {
         )}
       </div>
 
-      {showAddPublisher && <AddPublisher onClose={() => setShowAddPublisher(false)} />}
+      {showAddPublisher && <AddPublisher onClose={() => setShowAddPublisher(false)} onSuccess={refreshData} />}
     </>
   );
 };

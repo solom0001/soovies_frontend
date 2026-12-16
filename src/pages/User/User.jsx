@@ -9,8 +9,6 @@ const User = () => {
 
   // const outletContext = useOutletContext();
 
-  const { fetchData, loading, error } = useOutletContext();
-
   const user = fetchData.find((user) => user.id === Number(id));
 
   if (loading) return <p>Loading user...</p>;
