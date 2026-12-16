@@ -5,6 +5,7 @@ import Button from "../../components/Button/Button";
 
 const User = () => {
   const { id } = useParams();
+  const { fetchData, loading, error } = useOutletContext();
 
   // const outletContext = useOutletContext();
 
