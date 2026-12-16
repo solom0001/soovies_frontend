@@ -10,7 +10,7 @@ import AddMovie from "../../components/AddMovie/AddMovie";
 const Movies = () => {
   const [showAddMovie, setShowAddMovie] = useState(false);
 
-  const { fetchData, loading, error, setPath, refreshData } = useOutletContext();
+  const { fetchData, loading, error, setPath, refreshData, setMovieData } = useOutletContext();
 
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -55,7 +55,12 @@ const Movies = () => {
           <p>{error}</p>
         ) : (
           <>
-            <MoviesList fetchData={fetchData} />
+            <MoviesList
+              fetchData={fetchData}
+              onDelete={(deletedId) => {
+                setMovieData((prev) => prev.filter((movie) => movie.id !== deletedId));
+              }}
+            />
 
             <Pagination page={page} setSearchParams={setSearchParams} hasNextPage={hasNextPage} />
           </>

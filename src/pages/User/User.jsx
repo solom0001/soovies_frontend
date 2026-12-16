@@ -1,23 +1,68 @@
 import { useParams } from "react-router";
 import { useOutletContext } from "react-router";
+import { useEffect } from "react";
+import Button from "../../components/Button/Button";
 
 const User = () => {
   const { id } = useParams();
+  const { fetchData, loading, error } = useOutletContext();
 
-  const outletContext = useOutletContext();
+  // const outletContext = useOutletContext();
 
-  const user = outletContext.fetchData.find((user) => user.id === Number(id));
+  const user = fetchData.find((user) => user.id === Number(id));
 
-  if (!user) {
-    return <p>user not found.</p>;
-  }
+  if (loading) return <p>Loading user...</p>;
+  if (error) return <p>{error}</p>;
+  if (!user) return <p>user not found.</p>;
 
+  console.log(user);
   return (
-    <>
-      <h1>user</h1>
-      <h2>user name:{user.user_name}</h2>
-      <h2>email:{user.email}</h2>
-    </>
+    <div className="w-full bg-(--bg) grid grid-cols-auto gap-10">
+      <div className="flex flex-col gap-4 ">
+        <span className="w-full flex flex-row p-4 justify-between items-center">
+          <h1>{user.user_name}</h1>
+          <span className="flex h-fit gap-4 flex-nowrap">
+            <Button variant="secondary">Edit</Button>
+            <Button variant="secondary" style={{ color: "var(--accent) important!" }}>
+              Delete
+            </Button>
+          </span>
+        </span>
+        <div className="grid grid-cols-1 grid-rows-[1fr_3fr] *:grid gap-5 *:subgrid *:row-span-4 p-8 bg-(--card-bg)">
+          <span className="gap-4">
+            <h2>User information</h2>
+            <ul className="flex flex-col gap-5">
+              <li>User Name:{" " + `${user.user_name}`}</li>
+              <li>Email:{" " + `${user.email}`}</li>
+              <li>Number of Ratings:{" " + `${user.ratings.length}`}</li>
+            </ul>
+          </span>
+        </div>
+      </div>
+      <div>
+        <div
+          className="
+        grid grid-cols-3 h-[55px] items-center gap-4 border-b border-(--border) text-(--text) font-semibold
+        bg-(--card-bg) [&>p]:text-[20px] [&>p]:text-left [&>p]:pl-4"
+        >
+          <p>Movies Rated</p>
+          <p>Rating</p>
+          <p>Actions</p>
+        </div>
+        {Array.isArray(user.ratings) &&
+          user.ratings.map((rating) => (
+            <div
+              key={rating.rating_id}
+              className="grid grid-cols-3 gap-4 h-[55px] items-center w-full border-b border-(--border) text-(--text)
+        bg-(--card-bg) [&>p]:text-[20px] [&>p]:text-center [&>p]:text-left [&>p]:pl-4 "
+            >
+              <p className="truncate">{`${rating.movie.movie_name}`}</p>
+              <p>{rating.rating}</p>
+              <p>Edit</p>
+            </div>
+          ))}
+      </div>
+    </div>
   );
 };
 

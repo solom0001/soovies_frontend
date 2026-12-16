@@ -65,6 +65,7 @@ function App() {
             error,
             setPath,
             refreshData,
+            setMovieData,
           }}
         />
       </div>
