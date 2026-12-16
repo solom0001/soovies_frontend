@@ -8,8 +8,8 @@ const Details = ({ fetchData }) => {
         <span className="w-full flex flex-row p-4 justify-between items-center">
           <h1>{fetchData.Movie}</h1>
           <span className="flex h-fit gap-4 flex-nowrap">
-            <Button>Edit</Button>
-            <Button>Delete</Button>
+            <Button variant="secondary">Edit</Button>
+            <Button variant="secondary">Delete</Button>
           </span>
         </span>
         <div className="grid grid-cols-2 grid-rows-[1fr_4fr] *:grid gap-5 *:subgrid *:row-span-4 p-8 bg-(--card-bg)">
