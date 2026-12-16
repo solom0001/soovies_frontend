@@ -10,7 +10,7 @@ import AddMovie from "../../components/AddMovie/AddMovie";
 const Movies = () => {
   const [showAddMovie, setShowAddMovie] = useState(false);
 
-  const { fetchData, loading, error, setPath } = useOutletContext();
+  const { fetchData, loading, error, setPath, refreshData } = useOutletContext();
 
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -42,7 +42,7 @@ const Movies = () => {
       <div className="flex flex-col gap-8">
         <PageHeader title="Movies" buttonText="+ Add movie" onClick={() => setShowAddMovie(true)} />
 
-        {showAddMovie && <AddMovie onClose={() => setShowAddMovie(false)} />}
+        {showAddMovie && <AddMovie onClose={() => setShowAddMovie(false)} onSuccess={refreshData} />}
         <div className="flex gap-4">
           <Search searchParams={searchParams} setSearchParams={setSearchParams} />
 

@@ -6,7 +6,7 @@ import Pagination from "../../components/UtilityComponents/Pagination";
 import AddGenre from "../../components/AddGenre/AddGenre";
 
 const Genres = () => {
-  const { fetchData, loading, error, setPath } = useOutletContext();
+  const { fetchData, loading, error, setPath, refreshData } = useOutletContext();
 
   const [showAddGenre, setShowAddGenre] = useState(false);
 
@@ -38,7 +38,7 @@ const Genres = () => {
         )}
       </div>
 
-      {showAddGenre && <AddGenre onClose={() => setShowAddGenre(false)} />}
+      {showAddGenre && <AddGenre onClose={() => setShowAddGenre(false)} onSuccess={refreshData} />}
     </>
   );
 };

@@ -7,7 +7,7 @@ import Search from "../../components/UtilityComponents/Search";
 import AddUser from "../../components/AddUser/AddUser";
 
 const Users = () => {
-  const { fetchData, loading, error, setPath } = useOutletContext();
+  const { fetchData, loading, error, setPath, refreshData } = useOutletContext();
 
   const [showAddUser, setShowAddUser] = useState(false);
 
@@ -51,7 +51,7 @@ const Users = () => {
         )}
       </div>
 
-      {showAddUser && <AddUser onClose={() => setShowAddUser(false)} />}
+      {showAddUser && <AddUser onClose={() => setShowAddUser(false)} onSuccess={refreshData} />}
     </>
   );
 };

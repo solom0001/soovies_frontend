@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
 import "./App.css";
-import { useOutletContext, Link } from "react-router";
 import { Outlet } from "react-router";
 import Header from "./components/Header/Header.jsx";
 import FetchUrl from "./path.js";
 
 function parseResponse(data) {
-  return Array.isArray(data) ? data : (data.items ?? []);
+  return Array.isArray(data) ? data : data.items ?? [];
 }
 
 function App() {
@@ -14,6 +13,12 @@ function App() {
   const [path, setPath] = useState("/movies");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  const [refreshKey, setRefreshKey] = useState(0);
+
+  const refreshData = () => {
+    setRefreshKey((prev) => prev + 1);
+  };
 
   useEffect(() => {
     const controller = new AbortController();
@@ -47,13 +52,21 @@ function App() {
     fetchData();
 
     return () => controller.abort();
-  }, [path]);
+  }, [path, refreshKey]);
 
   return (
     <>
       <Header />
       <div className="content-grid">
-        <Outlet context={{ fetchData: movieData, loading, error, setPath }} />
+        <Outlet
+          context={{
+            fetchData: movieData,
+            loading,
+            error,
+            setPath,
+            refreshData,
+          }}
+        />
       </div>
     </>
   );
