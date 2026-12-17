@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import Button from "../Button/Button.jsx";
+import ItemUpdate from "./UpdateItem.jsx";
 
 const Details = ({ fetchData }) => {
   return (
@@ -9,7 +10,7 @@ const Details = ({ fetchData }) => {
           <h1>{fetchData.Movie}</h1>
           <span className="flex h-fit gap-4 flex-nowrap">
             <Button variant="secondary">Edit</Button>
-            <Button variant="secondary">Delete</Button>
+            <ItemUpdate id={fetchData.id} table="movies" />
           </span>
         </span>
         <div className="grid grid-cols-2 grid-rows-[1fr_4fr] *:grid gap-5 *:subgrid *:row-span-4 p-8 bg-(--card-bg)">
@@ -44,13 +45,13 @@ const Details = ({ fetchData }) => {
           <p>Rating</p>
           <p>Actions</p>
         </div>
-        {fetchData.User_Ratings.map((rating) => (
+        {fetchData.User_Ratings.map((rating, index) => (
           <div
-            key={rating.user_id}
+            key={index}
             className="grid grid-cols-3 gap-4 h-[55px] items-center w-full border-b border-(--border) text-(--text)
       bg-(--card-bg) [&>p]:text-[20px] [&>p]:text-center [&>p]:text-left [&>p]:pl-4 "
           >
-            <p className="truncate">{`User ${rating.user_id}`}</p>
+            <p className="truncate">{`${rating.user_name}`}</p>
             <p>{rating.rating}</p>
             <p>Edit</p>
           </div>
