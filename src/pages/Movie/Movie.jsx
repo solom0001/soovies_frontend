@@ -7,7 +7,9 @@ const Movie = () => {
 
   const outletContext = useOutletContext();
 
-  const movie = outletContext.fetchData.find((movie) => movie.id === Number(id));
+  const movie = outletContext.fetchData.find(
+    (movie) => movie.id === Number(id),
+  );
 
   if (!movie) {
     return <p>Movie not found.</p>;
