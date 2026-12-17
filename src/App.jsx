@@ -5,11 +5,11 @@ import Header from "./components/Header/Header.jsx";
 import FetchUrl from "./path.js";
 
 function parseResponse(data) {
-  return Array.isArray(data) ? data : data.items ?? [];
+  return Array.isArray(data) ? data : (data.items ?? []);
 }
 
 function App() {
-  const [movieData, setMovieData] = useState([]);
+  const [data, setData] = useState([]);
   const [path, setPath] = useState("/movies");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -35,9 +35,9 @@ function App() {
           throw new Error(`Request failed (${response.status})`);
         }
 
-        const data = await response.json();
+        const responseData = await response.json();
 
-        setMovieData(parseResponse(data));
+        setData(parseResponse(responseData));
       } catch (err) {
         if (err.name !== "AbortError") {
           setError(err.message);
@@ -60,12 +60,12 @@ function App() {
       <div className="content-grid">
         <Outlet
           context={{
-            fetchData: movieData,
+            fetchData: data,
             loading,
             error,
             setPath,
             refreshData,
-            setMovieData,
+            setData,
           }}
         />
       </div>

@@ -7,7 +7,8 @@ import Search from "../../components/UtilityComponents/Search";
 import AddUser from "../../components/AddUser/AddUser";
 
 const Users = () => {
-  const { fetchData, setFetchData, loading, error, setPath, refreshData } = useOutletContext();
+  const { fetchData, setData, loading, error, setPath, refreshData } =
+    useOutletContext();
 
   const [showAddUser, setShowAddUser] = useState(false);
 
@@ -34,7 +35,11 @@ const Users = () => {
   return (
     <>
       <div className="flex flex-col gap-8">
-        <PageHeader title="Users" buttonText="+ Add user" onClick={() => setShowAddUser(true)} />
+        <PageHeader
+          title="Users"
+          buttonText="+ Add user"
+          onClick={() => setShowAddUser(true)}
+        />
 
         <Search searchParams={searchParams} setSearchParams={setSearchParams} />
 
@@ -47,16 +52,25 @@ const Users = () => {
             <UsersList
               fetchData={fetchData}
               onDelete={(deletedId) => {
-                setFetchData((prev) => prev.filter((user) => user.id !== deletedId));
+                setData((prev) => prev.filter((user) => user.id !== deletedId));
               }}
             />
 
-            <Pagination page={page} setSearchParams={setSearchParams} hasNextPage={hasNextPage} />
+            <Pagination
+              page={page}
+              setSearchParams={setSearchParams}
+              hasNextPage={hasNextPage}
+            />
           </>
         )}
       </div>
 
-      {showAddUser && <AddUser onClose={() => setShowAddUser(false)} onSuccess={refreshData} />}
+      {showAddUser && (
+        <AddUser
+          onClose={() => setShowAddUser(false)}
+          onSuccess={refreshData}
+        />
+      )}
     </>
   );
 };

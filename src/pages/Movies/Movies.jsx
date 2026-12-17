@@ -10,7 +10,8 @@ import AddMovie from "../../components/AddMovie/AddMovie";
 const Movies = () => {
   const [showAddMovie, setShowAddMovie] = useState(false);
 
-  const { fetchData, loading, error, setPath, refreshData, setMovieData } = useOutletContext();
+  const { fetchData, setData, loading, error, setPath, refreshData } =
+    useOutletContext();
 
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -40,11 +41,23 @@ const Movies = () => {
   return (
     <>
       <div className="flex flex-col gap-8">
-        <PageHeader title="Movies" buttonText="+ Add movie" onClick={() => setShowAddMovie(true)} />
+        <PageHeader
+          title="Movies"
+          buttonText="+ Add movie"
+          onClick={() => setShowAddMovie(true)}
+        />
 
-        {showAddMovie && <AddMovie onClose={() => setShowAddMovie(false)} onSuccess={refreshData} />}
+        {showAddMovie && (
+          <AddMovie
+            onClose={() => setShowAddMovie(false)}
+            onSuccess={refreshData}
+          />
+        )}
         <div className="flex gap-4">
-          <Search searchParams={searchParams} setSearchParams={setSearchParams} />
+          <Search
+            searchParams={searchParams}
+            setSearchParams={setSearchParams}
+          />
 
           <Filter />
         </div>
@@ -58,11 +71,17 @@ const Movies = () => {
             <MoviesList
               fetchData={fetchData}
               onDelete={(deletedId) => {
-                setMovieData((prev) => prev.filter((movie) => movie.id !== deletedId));
+                setData((prev) =>
+                  prev.filter((movie) => movie.id !== deletedId),
+                );
               }}
             />
 
-            <Pagination page={page} setSearchParams={setSearchParams} hasNextPage={hasNextPage} />
+            <Pagination
+              page={page}
+              setSearchParams={setSearchParams}
+              hasNextPage={hasNextPage}
+            />
           </>
         )}
       </div>
