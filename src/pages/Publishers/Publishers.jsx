@@ -7,15 +7,8 @@ import Search from "../../components/UtilityComponents/Search";
 import AddPublisher from "../../components/AddPublisher/AddPublisher";
 
 const Publishers = () => {
-  const {
-    fetchData,
-    totalCount,
-    setData,
-    loading,
-    error,
-    setPath,
-    refreshData,
-  } = useOutletContext();
+  const { fetchData, setData, loading, error, setPath, refreshData } =
+    useOutletContext();
 
   const [showAddPublisher, setShowAddPublisher] = useState(false);
 
@@ -38,8 +31,7 @@ const Publishers = () => {
     setPath(`/publishers?${params.toString()}`);
   }, [page, search, setPath]);
 
-  const totalPages = Math.ceil(totalCount / amount);
-  const hasNextPage = page < totalPages;
+  const hasNextPage = fetchData.length === amount;
 
   return (
     <>

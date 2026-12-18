@@ -5,21 +5,11 @@ import Header from "./components/Header/Header.jsx";
 import FetchUrl from "./path.js";
 
 function parseResponse(data) {
-  if (Array.isArray(data)) return data;
-
-  return (
-    data.movies ??
-    data.users ??
-    data.publishers ??
-    data.genres ??
-    data.items ??
-    []
-  );
+  return Array.isArray(data) ? data : (data.items ?? []);
 }
 
 function App() {
   const [data, setData] = useState([]);
-  const [totalCount, setTotalCount] = useState(0);
   const [path, setPath] = useState("/movies");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -47,14 +37,6 @@ function App() {
 
         const responseData = await response.json();
 
-        setTotalCount(
-          responseData.totalMovies ??
-            responseData.totalUsers ??
-            responseData.totalPublishers ??
-            responseData.totalGenres ??
-            0,
-        );
-
         setData(parseResponse(responseData));
       } catch (err) {
         if (err.name !== "AbortError") {
@@ -79,7 +61,6 @@ function App() {
         <Outlet
           context={{
             fetchData: data,
-            totalCount,
             loading,
             error,
             setPath,

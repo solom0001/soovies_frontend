@@ -10,15 +10,8 @@ import AddMovie from "../../components/AddMovie/AddMovie";
 const Movies = () => {
   const [showAddMovie, setShowAddMovie] = useState(false);
 
-  const {
-    fetchData,
-    totalCount,
-    setData,
-    loading,
-    error,
-    setPath,
-    refreshData,
-  } = useOutletContext();
+  const { fetchData, setData, loading, error, setPath, refreshData } =
+    useOutletContext();
 
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -44,8 +37,7 @@ const Movies = () => {
     setPath(`/movies?${params.toString()}`);
   }, [page, search, genre, setPath]);
 
-  const totalPages = Math.ceil(totalCount / amount);
-  const hasNextPage = page < totalPages;
+  const hasNextPage = fetchData.length === amount;
 
   return (
     <>

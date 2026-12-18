@@ -6,7 +6,7 @@ import Pagination from "../../components/UtilityComponents/Pagination";
 import AddGenre from "../../components/AddGenre/AddGenre";
 
 const Genres = () => {
-  const { fetchData, totalCount, loading, error, setPath, refreshData } =
+  const { fetchData, loading, error, setPath, refreshData } =
     useOutletContext();
 
   const [showAddGenre, setShowAddGenre] = useState(false);
@@ -20,8 +20,7 @@ const Genres = () => {
     setPath(`/genres?amount=${amount}&page=${page}`);
   }, [page, setPath]);
 
-  const totalPages = Math.ceil(totalCount / amount);
-  const hasNextPage = page < totalPages;
+  const hasNextPage = fetchData.length === amount;
 
   return (
     <>
