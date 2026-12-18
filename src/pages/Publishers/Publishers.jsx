@@ -7,7 +7,15 @@ import Search from "../../components/UtilityComponents/Search";
 import AddPublisher from "../../components/AddPublisher/AddPublisher";
 
 const Publishers = () => {
-  const { fetchData, loading, error, setPath, refreshData } = useOutletContext();
+  const {
+    fetchData,
+    totalCount,
+    setData,
+    loading,
+    error,
+    setPath,
+    refreshData,
+  } = useOutletContext();
 
   const [showAddPublisher, setShowAddPublisher] = useState(false);
 
@@ -15,10 +23,11 @@ const Publishers = () => {
 
   const page = Math.max(1, Number(searchParams.get("page")) || 1);
   const search = searchParams.get("search") ?? "";
+  const amount = 10;
 
   useEffect(() => {
     const params = new URLSearchParams({
-      amount: "10",
+      amount: amount,
       page: String(page),
     });
 
@@ -29,14 +38,23 @@ const Publishers = () => {
     setPath(`/publishers?${params.toString()}`);
   }, [page, search, setPath]);
 
-  const hasNextPage = fetchData.length === 10;
+  const totalPages = Math.ceil(totalCount / amount);
+  const hasNextPage = page < totalPages;
 
   return (
     <>
       <div className="flex flex-col gap-8">
-        <PageHeader title="Publishers" buttonText="+ Add publisher" onClick={() => setShowAddPublisher(true)} />
+        <PageHeader
+          title="Publishers"
+          buttonText="+ Add publisher"
+          onClick={() => setShowAddPublisher(true)}
+        />
 
-        <Search searchParams={searchParams} setSearchParams={setSearchParams} />
+        <Search
+          table={"publishers"}
+          searchParams={searchParams}
+          setSearchParams={setSearchParams}
+        />
 
         {loading ? (
           <p>Loading publishers...</p>
@@ -44,14 +62,31 @@ const Publishers = () => {
           <p>{error}</p>
         ) : (
           <>
-            <PublishersList fetchData={fetchData} />
+            <PublishersList
+              fetchData={fetchData}
+              onDelete={(deletedId) => {
+                setData((prev) =>
+                  prev.filter((publisher) => publisher.id !== deletedId),
+                );
+                refreshData();
+              }}
+            />
 
-            <Pagination page={page} setSearchParams={setSearchParams} hasNextPage={hasNextPage} />
+            <Pagination
+              page={page}
+              setSearchParams={setSearchParams}
+              hasNextPage={hasNextPage}
+            />
           </>
         )}
       </div>
 
-      {showAddPublisher && <AddPublisher onClose={() => setShowAddPublisher(false)} onSuccess={refreshData} />}
+      {showAddPublisher && (
+        <AddPublisher
+          onClose={() => setShowAddPublisher(false)}
+          onSuccess={refreshData}
+        />
+      )}
     </>
   );
 };

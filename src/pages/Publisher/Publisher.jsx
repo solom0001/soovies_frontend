@@ -1,14 +1,14 @@
-import { useParams } from "react-router";
-import { useOutletContext } from "react-router";
+import { useParams, useOutletContext, useNavigate } from "react-router";
 import { useEffect } from "react";
 import Button from "../../components/Button/Button";
+import DeleteItem from "../../components/UtilityComponents/deleteItem";
 
 const Publisher = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
 
-  // const outletContext = useOutletContext();
-
-  const { fetchData, loading, error, setPath } = useOutletContext();
+  const { fetchData, loading, error, setPath, refreshData } =
+    useOutletContext();
 
   useEffect(() => {
     setPath(`/publishers/${id}`);
@@ -26,21 +26,33 @@ const Publisher = () => {
       <div className="flex flex-col gap-4 ">
         <span className="w-full flex flex-row p-4 justify-between items-center">
           <h1>{publisher.publisher}</h1>
+
           <span className="flex h-fit gap-4 flex-nowrap">
             <Button variant="secondary">Edit</Button>
-            <Button variant="secondary">Delete</Button>
+
+            <DeleteItem
+              id={publisher.id}
+              table="publishers"
+              useButton={true}
+              onDelete={() => {
+                refreshData();
+                navigate("/publishers");
+              }}
+            />
           </span>
         </span>
+
         <div className="grid grid-cols-1 grid-rows-[1fr_3fr] *:grid gap-5 *:subgrid *:row-span-4 p-8 bg-(--card-bg)">
           <span className="gap-4">
             <h2>Publisher information</h2>
             <ul className="flex flex-col gap-5">
-              <li>Company Name:{" " + `${publisher.publisher}`}</li>
-              <li>Country:{" " + `${publisher.country}`}</li>
+              <li>Company Name: {publisher.publisher}</li>
+              <li>Country: {publisher.country}</li>
             </ul>
           </span>
         </div>
       </div>
+
       <div>
         <div
           className="
@@ -51,13 +63,14 @@ const Publisher = () => {
           <p>Release Year</p>
           <p>Actions</p>
         </div>
+
         {publisher.movies.map((movie) => (
           <div
             key={movie.id}
             className="grid grid-cols-3 gap-4 h-[55px] items-center w-full border-b border-(--border) text-(--text)
         bg-(--card-bg) [&>p]:text-[20px] [&>p]:text-center [&>p]:text-left [&>p]:pl-4 "
           >
-            <p className="truncate">{`${movie.movie}`}</p>
+            <p className="truncate">{movie.movie}</p>
             <p>{movie.release_year}</p>
             <p>Edit</p>
           </div>
