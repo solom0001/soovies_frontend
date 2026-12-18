@@ -25,7 +25,7 @@ const MoviesList = ({ fetchData, onDelete }) => {
         >
           <Link className="" key={movie.id} to={`/movies/${movie.id}`}>
             <div className="flex justify-between">
-              <p className="truncate pl-4 py-3 ">{movie.Movie}</p>
+              <p className="truncate pl-4 py-3 max-w-[240px]">{movie.Movie}</p>
               <FaExternalLinkAlt className=" self-center" />
             </div>
           </Link>

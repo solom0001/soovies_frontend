@@ -7,8 +7,15 @@ import Search from "../../components/UtilityComponents/Search";
 import AddUser from "../../components/AddUser/AddUser";
 
 const Users = () => {
-  const { fetchData, setData, loading, error, setPath, refreshData } =
-    useOutletContext();
+  const {
+    fetchData,
+    totalCount,
+    setData,
+    loading,
+    error,
+    setPath,
+    refreshData,
+  } = useOutletContext();
 
   const [showAddUser, setShowAddUser] = useState(false);
 
@@ -16,10 +23,11 @@ const Users = () => {
 
   const page = Math.max(1, Number(searchParams.get("page")) || 1);
   const search = searchParams.get("search") ?? "";
+  const amount = 10;
 
   useEffect(() => {
     const params = new URLSearchParams({
-      amount: "10",
+      amount: amount,
       page: String(page),
     });
 
@@ -30,7 +38,8 @@ const Users = () => {
     setPath(`/users?${params.toString()}`);
   }, [page, search, setPath]);
 
-  const hasNextPage = fetchData.length === 10;
+  const totalPages = Math.ceil(totalCount / amount);
+  const hasNextPage = page < totalPages;
 
   return (
     <>
@@ -41,7 +50,11 @@ const Users = () => {
           onClick={() => setShowAddUser(true)}
         />
 
-        <Search searchParams={searchParams} setSearchParams={setSearchParams} />
+        <Search
+          table={"users"}
+          searchParams={searchParams}
+          setSearchParams={setSearchParams}
+        />
 
         {loading ? (
           <p>Loading users...</p>
@@ -53,6 +66,7 @@ const Users = () => {
               fetchData={fetchData}
               onDelete={(deletedId) => {
                 setData((prev) => prev.filter((user) => user.id !== deletedId));
+                refreshData();
               }}
             />
 

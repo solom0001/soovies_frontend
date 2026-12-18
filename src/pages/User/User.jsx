@@ -1,21 +1,19 @@
-import { useParams } from "react-router";
-import { useOutletContext } from "react-router";
-import { useEffect } from "react";
+import { useParams, useOutletContext, useNavigate } from "react-router";
+import DeleteItem from "../../components/UtilityComponents/deleteItem";
 import Button from "../../components/Button/Button";
 
 const User = () => {
   const { id } = useParams();
-  const { fetchData, loading, error } = useOutletContext();
+  const navigate = useNavigate();
 
-  // const outletContext = useOutletContext();
+  const { fetchData, loading, error, refreshData } = useOutletContext();
 
   const user = fetchData.find((user) => user.id === Number(id));
 
   if (loading) return <p>Loading user...</p>;
   if (error) return <p>{error}</p>;
-  if (!user) return <p>user not found.</p>;
+  if (!user) return <p>User not found.</p>;
 
-  console.log(user);
   return (
     <div className="w-full bg-(--bg) grid grid-cols-auto gap-10">
       <div className="flex flex-col gap-4 ">
@@ -23,22 +21,30 @@ const User = () => {
           <h1>{user.user_name}</h1>
           <span className="flex h-fit gap-4 flex-nowrap">
             <Button variant="secondary">Edit</Button>
-            <Button variant="secondary" style={{ color: "var(--accent) important!" }}>
-              Delete
-            </Button>
+            <DeleteItem
+              id={user.id}
+              table="users"
+              useButton={true}
+              onDelete={() => {
+                refreshData();
+                navigate("/users");
+              }}
+            />
           </span>
         </span>
+
         <div className="grid grid-cols-1 grid-rows-[1fr_3fr] *:grid gap-5 *:subgrid *:row-span-4 p-8 bg-(--card-bg)">
           <span className="gap-4">
             <h2>User information</h2>
             <ul className="flex flex-col gap-5">
-              <li>User Name:{" " + `${user.user_name}`}</li>
-              <li>Email:{" " + `${user.email}`}</li>
-              <li>Number of Ratings:{" " + `${user.ratings.length}`}</li>
+              <li>User Name: {user.user_name}</li>
+              <li>Email: {user.email}</li>
+              <li>Number of Ratings: {user.ratings.length}</li>
             </ul>
           </span>
         </div>
       </div>
+
       <div>
         <div
           className="
@@ -49,6 +55,7 @@ const User = () => {
           <p>Rating</p>
           <p>Actions</p>
         </div>
+
         {Array.isArray(user.ratings) &&
           user.ratings.map((rating) => (
             <div
@@ -56,7 +63,7 @@ const User = () => {
               className="grid grid-cols-3 gap-4 h-[55px] items-center w-full border-b border-(--border) text-(--text)
         bg-(--card-bg) [&>p]:text-[20px] [&>p]:text-center [&>p]:text-left [&>p]:pl-4 "
             >
-              <p className="truncate">{`${rating.movie.movie_name}`}</p>
+              <p className="truncate">{rating.movie.movie_name}</p>
               <p>{rating.rating}</p>
               <p>Edit</p>
             </div>

@@ -10,18 +10,26 @@ import AddMovie from "../../components/AddMovie/AddMovie";
 const Movies = () => {
   const [showAddMovie, setShowAddMovie] = useState(false);
 
-  const { fetchData, setData, loading, error, setPath, refreshData } =
-    useOutletContext();
+  const {
+    fetchData,
+    totalCount,
+    setData,
+    loading,
+    error,
+    setPath,
+    refreshData,
+  } = useOutletContext();
 
   const [searchParams, setSearchParams] = useSearchParams();
 
   const page = Math.max(1, Number(searchParams.get("page")) || 1);
   const search = searchParams.get("search") ?? "";
   const genre = searchParams.get("genre") ?? "";
+  const amount = 10;
 
   useEffect(() => {
     const params = new URLSearchParams({
-      amount: "10",
+      amount: amount,
       page: String(page),
     });
 
@@ -36,7 +44,8 @@ const Movies = () => {
     setPath(`/movies?${params.toString()}`);
   }, [page, search, genre, setPath]);
 
-  const hasNextPage = fetchData.length === 10;
+  const totalPages = Math.ceil(totalCount / amount);
+  const hasNextPage = page < totalPages;
 
   return (
     <>
@@ -53,8 +62,10 @@ const Movies = () => {
             onSuccess={refreshData}
           />
         )}
+
         <div className="flex gap-4">
           <Search
+            table={"movies"}
             searchParams={searchParams}
             setSearchParams={setSearchParams}
           />
@@ -74,6 +85,7 @@ const Movies = () => {
                 setData((prev) =>
                   prev.filter((movie) => movie.id !== deletedId),
                 );
+                refreshData();
               }}
             />
 

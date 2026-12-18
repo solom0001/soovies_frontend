@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const Search = ({ searchParams, setSearchParams }) => {
+const Search = ({ searchParams, setSearchParams, table }) => {
   const [searchInput, setSearchInput] = useState(
     searchParams.get("search") ?? "",
   );
@@ -35,7 +35,7 @@ const Search = ({ searchParams, setSearchParams }) => {
       <input
         className="w-[380px] h-[48px] border-[1px] border-(--border) bg-(--card-bg) text-[20px] p-2"
         type="text"
-        placeholder="Search movies..."
+        placeholder={`Search ${table}...`}
         value={searchInput}
         onChange={(e) => setSearchInput(e.target.value)}
       />
