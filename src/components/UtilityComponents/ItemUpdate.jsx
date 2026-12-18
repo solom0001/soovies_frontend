@@ -1,14 +1,21 @@
-import { useState } from "react";
+import { useState, useEffect  } from "react";
 import { useOutletContext } from "react-router";
 import updateItem from "../../updateItem";
 import Modal from "../Modal/Modal";
 import Button from "../Button/Button";
 
 const ItemUpdate = ({ id, table }) => {
-  const outletContext = useOutletContext();
+  const { fetchData, setPath } = useOutletContext();
+  // const { publishers, genres } = fetchData;
 
-  const publishers = outletContext.publishers;
-  const genres = outletContext.genres;
+  useEffect(() => {
+    const [publisherResponse, genreResponse] = Promise.all(setPath(`/publishers`), setPath(`/genres`));
+    const publishersData = publisherResponse.json();
+    const genresData = genreResponse.json();
+
+    setPublishers(publishersData);
+    setGenres(genresData);
+  }, [id, setPath]);
 
   const [showModal, setShowModal] = useState(false);
   const [updating, setUpdating] = useState(false);
@@ -19,8 +26,8 @@ const ItemUpdate = ({ id, table }) => {
   const [duration, setDuration] = useState("");
   //   const [genreIds, setGenreIds] = useState([]);
 
-  //   const [publishers, setPublishers] = useState([]);
-  //   const [genres, setGenres] = useState([]);
+  const [publishers, setPublishers] = useState([]);
+  const [genres, setGenres] = useState([]);
 
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -41,6 +48,7 @@ const ItemUpdate = ({ id, table }) => {
     e.preventDefault();
     setError("");
     setLoading(true);
+
     try {
       setUpdating(true);
 

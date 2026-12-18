@@ -1,6 +1,6 @@
 import { useNavigate, useOutletContext } from "react-router";
 import Button from "../Button/Button.jsx";
-import ItemUpdate from "./UpdateItem.jsx";
+import MovieUpdate from "./MovieUpdate.jsx";
 import DeleteItem from "./deleteItem";
 
 const Details = ({ fetchData }) => {
@@ -19,14 +19,9 @@ const Details = ({ fetchData }) => {
           <h1>{fetchData.Movie}</h1>
 
           <span className="flex h-fit gap-4 flex-nowrap">
-            <Button variant="secondary">Edit</Button>
+            <MovieUpdate movie={fetchData} onSuccess={refreshData} />
 
-            <DeleteItem
-              id={fetchData.id}
-              onDelete={handleDelete}
-              table="movies"
-              useButton={true}
-            />
+            <DeleteItem id={fetchData.id} onDelete={handleDelete} table="movies" useButton={true} />
           </span>
         </span>
 
@@ -46,9 +41,7 @@ const Details = ({ fetchData }) => {
               <li className="flex flex-row flex-nowrap gap-2">
                 Genres:
                 {fetchData.Genres.map((genre, n) => (
-                  <p key={genre}>
-                    {`${genre}${n === fetchData.Genres.length - 1 ? "" : ","}`}
-                  </p>
+                  <p key={genre}>{`${genre}${n === fetchData.Genres.length - 1 ? "" : ","}`}</p>
                 ))}
               </li>
 
