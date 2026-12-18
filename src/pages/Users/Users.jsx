@@ -7,15 +7,8 @@ import Search from "../../components/UtilityComponents/Search";
 import AddUser from "../../components/AddUser/AddUser";
 
 const Users = () => {
-  const {
-    fetchData,
-    totalCount,
-    setData,
-    loading,
-    error,
-    setPath,
-    refreshData,
-  } = useOutletContext();
+  const { fetchData, setData, loading, error, setPath, refreshData } =
+    useOutletContext();
 
   const [showAddUser, setShowAddUser] = useState(false);
 
@@ -38,8 +31,7 @@ const Users = () => {
     setPath(`/users?${params.toString()}`);
   }, [page, search, setPath]);
 
-  const totalPages = Math.ceil(totalCount / amount);
-  const hasNextPage = page < totalPages;
+  const hasNextPage = fetchData.length === amount;
 
   return (
     <>

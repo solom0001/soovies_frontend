@@ -10,10 +10,10 @@ const Filter = () => {
 
   useEffect(() => {
     const fetchGenres = async () => {
-      const response = await fetch(`${API_URL}/genres?amount=100&page=1`);
+      const response = await fetch(`${API_URL}/genres`);
       const data = await response.json();
 
-      setGenres(data.genres ?? []);
+      setGenres(data);
     };
 
     fetchGenres();
