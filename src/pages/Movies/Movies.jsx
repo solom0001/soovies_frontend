@@ -14,17 +14,17 @@ const Movies = () => {
     useOutletContext();
 
   const [searchParams, setSearchParams] = useSearchParams();
+  const [sort, setSort] = useState("");
+  const [order, setOrder] = useState(false);
 
-  const page = Math.max(1, Number(searchParams.get("page")) || 1);
+  const page = Number(searchParams.get("page")) || 1;
   const search = searchParams.get("search") ?? "";
   const genre = searchParams.get("genre") ?? "";
+
   const amount = 10;
 
   useEffect(() => {
-    const params = new URLSearchParams({
-      amount: amount,
-      page: String(page),
-    });
+    const params = new URLSearchParams();
 
     if (search) {
       params.set("search", search);
@@ -34,10 +34,19 @@ const Movies = () => {
       params.set("genre", genre);
     }
 
-    setPath(`/movies?${params.toString()}`);
-  }, [page, search, genre, setPath]);
+    if (sort) {
+      params.set("sort", sort);
+    }
 
-  const hasNextPage = fetchData.length === amount;
+    params.set("order", order ? "ASC" : "DESC");
+
+    setPath(`/movies?${params.toString()}`);
+  }, [search, genre, sort, order, setPath]);
+
+  const totalPages = Math.ceil(fetchData.length / amount);
+  const hasNextPage = page < totalPages;
+
+  const displayedItems = fetchData.slice((page - 1) * amount, page * amount);
 
   return (
     <>
@@ -54,15 +63,21 @@ const Movies = () => {
             onSuccess={refreshData}
           />
         )}
+        <div className="flex justify-between">
+          <div className="flex gap-4">
+            <Search
+              table={"movies"}
+              searchParams={searchParams}
+              setSearchParams={setSearchParams}
+            />
 
-        <div className="flex gap-4">
-          <Search
-            table={"movies"}
-            searchParams={searchParams}
+            <Filter />
+          </div>
+          <Pagination
+            page={page}
             setSearchParams={setSearchParams}
+            hasNextPage={hasNextPage}
           />
-
-          <Filter />
         </div>
 
         {loading ? (
@@ -72,19 +87,17 @@ const Movies = () => {
         ) : (
           <>
             <MoviesList
-              fetchData={fetchData}
+              fetchData={displayedItems}
+              setSort={setSort}
+              sort={sort}
+              setOrder={setOrder}
+              order={order}
               onDelete={(deletedId) => {
                 setData((prev) =>
                   prev.filter((movie) => movie.id !== deletedId),
                 );
                 refreshData();
               }}
-            />
-
-            <Pagination
-              page={page}
-              setSearchParams={setSearchParams}
-              hasNextPage={hasNextPage}
             />
           </>
         )}

@@ -13,7 +13,7 @@ const Genres = () => {
 
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const page = Math.max(1, Number(searchParams.get("page")) || 1);
+  const page = Number(searchParams.get("page")) || 1;
   const amount = 10;
 
   useEffect(() => {
@@ -37,13 +37,12 @@ const Genres = () => {
           <p>{error}</p>
         ) : (
           <>
-            <GenresList fetchData={fetchData} />
-
             <Pagination
               page={page}
               setSearchParams={setSearchParams}
               hasNextPage={hasNextPage}
             />
+            <GenresList fetchData={fetchData} />
           </>
         )}
       </div>
