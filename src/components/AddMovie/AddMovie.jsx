@@ -13,6 +13,7 @@ const AddMovie = ({ onClose, onSuccess }) => {
   const [genres, setGenres] = useState([]);
 
   const [error, setError] = useState("");
+  const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [loadingOptions, setLoadingOptions] = useState(true);
 
@@ -47,6 +48,7 @@ const AddMovie = ({ onClose, onSuccess }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    setErrors({});
     setLoading(true);
 
     try {
@@ -57,17 +59,36 @@ const AddMovie = ({ onClose, onSuccess }) => {
         },
         body: JSON.stringify({
           movie_name: movieName.trim(),
-          publisher_id: Number(publisherId),
-          release_year: Number(releaseYear),
-          duration: Number(duration),
+          publisher_id: publisherId ? Number(publisherId) : undefined,
+          release_year: releaseYear ? Number(releaseYear) : undefined,
+          duration: duration ? Number(duration) : undefined,
           genre_ids: genreIds,
         }),
       });
 
+      const contentType = response.headers.get("content-type");
+
+      if (!contentType?.includes("application/json")) {
+        throw new Error("Unexpected response from the server");
+      }
+
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Failed to create movie");
+        if (Array.isArray(data.details) && data.details.length > 0) {
+          const fieldErrors = {};
+
+          data.details.forEach((issue) => {
+            const field = issue.field.split(".")[0];
+
+            fieldErrors[field] = fieldErrors[field] ? `${fieldErrors[field]} ${issue.message}` : issue.message;
+          });
+
+          setErrors(fieldErrors);
+          return;
+        }
+
+        throw new Error(data.message || data.error || "Failed to create movie");
       }
 
       onSuccess();
@@ -79,14 +100,48 @@ const AddMovie = ({ onClose, onSuccess }) => {
     }
   };
 
+  const errorClass = (field) => (errors[field] ? "border-red-500!" : "");
+
+  const fieldError = (field) => errors[field] && <p className="text-red-500 text-sm">{errors[field]}</p>;
+
+  const clearFieldError = (field) => {
+    setErrors((prev) => ({
+      ...prev,
+      [field]: undefined,
+    }));
+  };
+
   return (
     <Modal title="Add movie">
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} noValidate>
         <label htmlFor="movieName">Movie title</label>
-        <input id="movieName" type="text" placeholder="Enter movie title" value={movieName} onChange={(e) => setMovieName(e.target.value)} required />
+
+        <input
+          id="movieName"
+          type="text"
+          placeholder="Enter movie title"
+          value={movieName}
+          onChange={(e) => {
+            setMovieName(e.target.value);
+            clearFieldError("movie_name");
+          }}
+          className={errorClass("movie_name")}
+        />
+
+        {fieldError("movie_name")}
 
         <label htmlFor="publisher">Publisher</label>
-        <select id="publisher" value={publisherId} onChange={(e) => setPublisherId(e.target.value)} disabled={loadingOptions} required>
+
+        <select
+          id="publisher"
+          value={publisherId}
+          onChange={(e) => {
+            setPublisherId(e.target.value);
+            clearFieldError("publisher_id");
+          }}
+          disabled={loadingOptions}
+          className={errorClass("publisher_id")}
+        >
           <option value="">Select publisher</option>
 
           {publishers.map((publisher) => (
@@ -96,21 +151,60 @@ const AddMovie = ({ onClose, onSuccess }) => {
           ))}
         </select>
 
+        {fieldError("publisher_id")}
+
         <label htmlFor="releaseYear">Release year</label>
-        <input id="releaseYear" type="number" placeholder="Release year" value={releaseYear} onChange={(e) => setReleaseYear(e.target.value)} min="1000" max="9999" required />
+
+        <input
+          id="releaseYear"
+          type="number"
+          placeholder="Release year"
+          value={releaseYear}
+          onChange={(e) => {
+            setReleaseYear(e.target.value);
+            clearFieldError("release_year");
+          }}
+          className={errorClass("release_year")}
+        />
+
+        {fieldError("release_year")}
 
         <label htmlFor="duration">Duration (min)</label>
-        <input id="duration" type="number" placeholder="Duration" value={duration} onChange={(e) => setDuration(e.target.value)} min="1" required />
+
+        <input
+          id="duration"
+          type="number"
+          placeholder="Duration"
+          value={duration}
+          onChange={(e) => {
+            setDuration(e.target.value);
+            clearFieldError("duration");
+          }}
+          className={errorClass("duration")}
+        />
+
+        {fieldError("duration")}
 
         <label>Genres</label>
 
         <div className="flex flex-wrap gap-2">
           {genres.map((genre) => (
-            <button key={genre.id} type="button" aria-pressed={genreIds.includes(Number(genre.id))} onClick={() => handleGenreChange(Number(genre.id))} className={`px-3 py-1 rounded-full border text-sm cursor-pointer ${genreIds.includes(Number(genre.id)) ? "bg-(--accent) text-white border-(--accent)" : "border-(--border)"}`}>
+            <button
+              key={genre.id}
+              type="button"
+              aria-pressed={genreIds.includes(Number(genre.id))}
+              onClick={() => {
+                handleGenreChange(Number(genre.id));
+                clearFieldError("genre_ids");
+              }}
+              className={`px-3 py-1 rounded-full border text-sm cursor-pointer ${genreIds.includes(Number(genre.id)) ? "bg-(--accent) text-white border-(--accent)" : "border-(--border)"} ${errorClass("genre_ids")}`}
+            >
               {genre.genre}
             </button>
           ))}
         </div>
+
+        {fieldError("genre_ids")}
 
         {loadingOptions && <p>Loading options...</p>}
 
@@ -121,7 +215,7 @@ const AddMovie = ({ onClose, onSuccess }) => {
             Cancel
           </Button>
 
-          <Button type="submit" disabled={loading || loadingOptions || !movieName.trim() || !publisherId || !releaseYear || !duration}>
+          <Button type="submit" disabled={loading || loadingOptions}>
             {loading ? "Adding..." : "Add movie"}
           </Button>
         </div>

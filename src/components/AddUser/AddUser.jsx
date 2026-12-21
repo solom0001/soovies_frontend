@@ -5,12 +5,16 @@ import Modal from "../Modal/Modal";
 const AddUser = ({ onClose, onSuccess }) => {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
+
   const [error, setError] = useState("");
+  const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     setError("");
+    setErrors({});
     setLoading(true);
 
     try {
@@ -25,10 +29,29 @@ const AddUser = ({ onClose, onSuccess }) => {
         }),
       });
 
+      const contentType = response.headers.get("content-type");
+
+      if (!contentType?.includes("application/json")) {
+        throw new Error("Unexpected response from the server");
+      }
+
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Failed to create user");
+        if (Array.isArray(data.details) && data.details.length > 0) {
+          const fieldErrors = {};
+
+          data.details.forEach((issue) => {
+            const field = issue.field.split(".")[0];
+
+            fieldErrors[field] = fieldErrors[field] ? `${fieldErrors[field]} ${issue.message}` : issue.message;
+          });
+
+          setErrors(fieldErrors);
+          return;
+        }
+
+        throw new Error(data.message || data.error || "Failed to create user");
       }
 
       onSuccess();
@@ -40,14 +63,52 @@ const AddUser = ({ onClose, onSuccess }) => {
     }
   };
 
+  const errorClass = (field) => (errors[field] ? "border-red-500!" : "");
+
+  const fieldError = (field) => errors[field] && <p className="text-red-500 text-sm">{errors[field]}</p>;
+
+  const clearFieldError = (field) => {
+    setErrors((prev) => ({
+      ...prev,
+      [field]: undefined,
+    }));
+  };
+
   return (
     <Modal title="Add user">
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} noValidate>
         <label htmlFor="username">Username</label>
-        <input id="username" type="text" placeholder="Enter username" value={username} onChange={(e) => setUsername(e.target.value)} required />
+
+        <input
+          id="username"
+          type="text"
+          placeholder="Enter username"
+          value={username}
+          onChange={(e) => {
+            setUsername(e.target.value);
+            clearFieldError("user_name");
+          }}
+          className={errorClass("user_name")}
+        />
+
+        {fieldError("user_name")}
 
         <label htmlFor="email">Email</label>
-        <input id="email" type="email" placeholder="Enter email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+
+        <input
+          id="email"
+          type="text"
+          inputMode="email"
+          placeholder="Enter email"
+          value={email}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            clearFieldError("email");
+          }}
+          className={errorClass("email")}
+        />
+
+        {fieldError("email")}
 
         {error && <p className="text-red-500">{error}</p>}
 
@@ -56,7 +117,7 @@ const AddUser = ({ onClose, onSuccess }) => {
             Cancel
           </Button>
 
-          <Button type="submit" disabled={loading || !username.trim() || !email.trim()}>
+          <Button type="submit" disabled={loading}>
             {loading ? "Adding..." : "Add user"}
           </Button>
         </div>
