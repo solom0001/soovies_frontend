@@ -14,24 +14,33 @@ const Users = () => {
 
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const page = Math.max(1, Number(searchParams.get("page")) || 1);
+  const [sort, setSort] = useState("");
+  const [order, setOrder] = useState(false);
+
+  const page = Number(searchParams.get("page")) || 1;
   const search = searchParams.get("search") ?? "";
   const amount = 10;
 
   useEffect(() => {
-    const params = new URLSearchParams({
-      amount: amount,
-      page: String(page),
-    });
+    const params = new URLSearchParams();
 
     if (search) {
       params.set("search", search);
     }
 
-    setPath(`/users?${params.toString()}`);
-  }, [page, search, setPath]);
+    if (sort) {
+      params.set("sort", sort);
+    }
 
-  const hasNextPage = fetchData.length === amount;
+    params.set("order", order ? "ASC" : "DESC");
+
+    setPath(`/users?${params.toString()}`);
+  }, [search, sort, order, setPath]);
+
+  const totalPages = Math.ceil(fetchData.length / amount);
+  const hasNextPage = page < totalPages;
+
+  const displayedItems = fetchData.slice((page - 1) * amount, page * amount);
 
   return (
     <>
@@ -41,33 +50,35 @@ const Users = () => {
           buttonText="+ Add user"
           onClick={() => setShowAddUser(true)}
         />
-
-        <Search
-          table={"users"}
-          searchParams={searchParams}
-          setSearchParams={setSearchParams}
-        />
+        <div className="flex justify-between">
+          <Search
+            table={"users"}
+            searchParams={searchParams}
+            setSearchParams={setSearchParams}
+          />
+          <Pagination
+            page={page}
+            setSearchParams={setSearchParams}
+            hasNextPage={hasNextPage}
+          />
+        </div>
 
         {loading ? (
           <p>Loading users...</p>
         ) : error ? (
           <p>{error}</p>
         ) : (
-          <>
-            <UsersList
-              fetchData={fetchData}
-              onDelete={(deletedId) => {
-                setData((prev) => prev.filter((user) => user.id !== deletedId));
-                refreshData();
-              }}
-            />
-
-            <Pagination
-              page={page}
-              setSearchParams={setSearchParams}
-              hasNextPage={hasNextPage}
-            />
-          </>
+          <UsersList
+            fetchData={displayedItems}
+            setSort={setSort}
+            sort={sort}
+            setOrder={setOrder}
+            order={order}
+            onDelete={(deletedId) => {
+              setData((prev) => prev.filter((user) => user.id !== deletedId));
+              refreshData();
+            }}
+          />
         )}
       </div>
 

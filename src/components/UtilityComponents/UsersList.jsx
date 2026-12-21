@@ -1,20 +1,59 @@
 import { Link } from "react-router";
 import { FaExternalLinkAlt } from "react-icons/fa";
-import DeleteItem from "./deleteItem";
+import { IoIosArrowUp } from "react-icons/io";
+import DeleteItem from "./DeleteItem.jsx";
 
-const UsersList = ({ fetchData, onDelete }) => {
+const UsersList = ({ fetchData, onDelete, setSort, sort, setOrder, order }) => {
+  const handleSort = (column) => {
+    if (sort === column) {
+      setOrder(!order);
+    } else {
+      setSort(column);
+      setOrder(false);
+    }
+  };
+
   return (
     <div className="w-full bg-(--border)">
       <div
         className="grid grid-cols-[200px_1fr_1fr_minmax(0,_1fr)]
         h-[55px] items-center gap-4 border-b border-(--border)
         font-semibold bg-(--border)
-        [&>p]:text-[20px] [&>p]:text-left [&>p]:pl-4"
+        [&>div]:text-[20px] [&>div]:text-left [&>div]:pl-4"
       >
-        <p>id</p>
-        <p>User</p>
-        <p>Mail</p>
-        <p>Actions</p>
+        <div
+          className="flex items-center gap-4 cursor-pointer"
+          onClick={() => handleSort("user_id")}
+        >
+          <p>ID</p>
+          {sort === "user_id" && (
+            <IoIosArrowUp className={order ? "rotate-180" : ""} />
+          )}
+        </div>
+
+        <div
+          className="flex items-center gap-4 cursor-pointer"
+          onClick={() => handleSort("user_name")}
+        >
+          <p>User</p>
+          {sort === "user_name" && (
+            <IoIosArrowUp className={order ? "rotate-180" : ""} />
+          )}
+        </div>
+
+        <div
+          className="flex items-center gap-4 cursor-pointer"
+          onClick={() => handleSort("email")}
+        >
+          <p>Mail</p>
+          {sort === "email" && (
+            <IoIosArrowUp className={order ? "rotate-180" : ""} />
+          )}
+        </div>
+
+        <div>
+          <p>Actions</p>
+        </div>
       </div>
 
       {fetchData.map((e) => (
@@ -29,7 +68,7 @@ const UsersList = ({ fetchData, onDelete }) => {
 
           <Link to={`/users/${e.id}`}>
             <div className="flex justify-between px-4">
-              <p className="truncate">{e.user_name}</p>
+              <p className="truncate hover:underline">{e.user_name}</p>
               <FaExternalLinkAlt className="self-center" />
             </div>
           </Link>
