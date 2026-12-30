@@ -1,9 +1,9 @@
 import { useOutletContext, useSearchParams } from "react-router";
 import { useEffect, useState } from "react";
-import PageHeader from "../../components/PageHeader/PageHeader";
-import GenresList from "../../components/UtilityComponents/GenresList";
+import PageHeader from "../../components/UtilityComponents/PageHeader/PageHeader";
+import GenresList from "../../components/GenresComponents/GenresList";
 import Pagination from "../../components/UtilityComponents/Pagination";
-import AddGenre from "../../components/AddGenre/AddGenre";
+import AddGenre from "../../components/GenresComponents/AddGenre";
 
 const Genres = () => {
   const { fetchData, loading, error, setPath, refreshData } =

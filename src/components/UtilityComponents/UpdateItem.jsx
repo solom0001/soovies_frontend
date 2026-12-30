@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useOutletContext } from "react-router";
 import updateItem from "../../updateItem";
-import Modal from "../Modal/Modal";
-import Button from "../Button/Button";
+import Modal from "./Modal/Modal";
+import Button from "./Button/Button";
 
 const ItemUpdate = ({ id, table }) => {
   const outletContext = useOutletContext();
@@ -44,7 +44,13 @@ const ItemUpdate = ({ id, table }) => {
     try {
       setUpdating(true);
 
-      const movieBodyObj = new updateItem().createNewMovie(movieName, Number(publisherId), Number(duration), Number(releaseYear), genreIds);
+      const movieBodyObj = new updateItem().createNewMovie(
+        movieName,
+        Number(publisherId),
+        Number(duration),
+        Number(releaseYear),
+        genreIds,
+      );
 
       const response = await fetch(`http://localhost:3000/${table}/${id}`, {
         method: "PUT",
@@ -64,17 +70,33 @@ const ItemUpdate = ({ id, table }) => {
   };
   return (
     <>
-      <button onClick={() => setShowModal(true)} className="hover:text-amber-50 text-left pl-4">
+      <button
+        onClick={() => setShowModal(true)}
+        className="hover:text-amber-50 text-left pl-4"
+      >
         Edit
       </button>
       {showModal && (
         <Modal>
           <form onSubmit={update}>
             <label htmlFor="movieName">Movie title</label>
-            <input id="movieName" type="text" placeholder="Enter movie title" value={movieName} onChange={(e) => setMovieName(e.target.value)} required />
+            <input
+              id="movieName"
+              type="text"
+              placeholder="Enter movie title"
+              value={movieName}
+              onChange={(e) => setMovieName(e.target.value)}
+              required
+            />
 
             <label htmlFor="publisher">Publisher</label>
-            <select id="publisher" value={publisherId} onChange={(e) => setPublisherId(e.target.value)} disabled={loadingOptions} required>
+            <select
+              id="publisher"
+              value={publisherId}
+              onChange={(e) => setPublisherId(e.target.value)}
+              disabled={loadingOptions}
+              required
+            >
               <option value="">Select publisher</option>
 
               {publishers.map((publisher) => (
@@ -85,16 +107,39 @@ const ItemUpdate = ({ id, table }) => {
             </select>
 
             <label htmlFor="releaseYear">Release year</label>
-            <input id="releaseYear" type="number" placeholder="Release year" value={releaseYear} onChange={(e) => setReleaseYear(e.target.value)} min="1000" max="9999" required />
+            <input
+              id="releaseYear"
+              type="number"
+              placeholder="Release year"
+              value={releaseYear}
+              onChange={(e) => setReleaseYear(e.target.value)}
+              min="1000"
+              max="9999"
+              required
+            />
 
             <label htmlFor="duration">Duration (min)</label>
-            <input id="duration" type="number" placeholder="Duration" value={duration} onChange={(e) => setDuration(e.target.value)} min="1" required />
+            <input
+              id="duration"
+              type="number"
+              placeholder="Duration"
+              value={duration}
+              onChange={(e) => setDuration(e.target.value)}
+              min="1"
+              required
+            />
 
             <label>Genres</label>
 
             <div className="flex flex-wrap gap-2">
               {genres.map((genre) => (
-                <button key={genre.id} type="button" aria-pressed={genreIds.includes(Number(genre.id))} onClick={() => handleGenreChange(Number(genre.id))} className={`px-3 py-1 rounded-full border text-sm cursor-pointer ${genreIds.includes(Number(genre.id)) ? "bg-(--accent) text-white border-(--accent)" : "border-(--border)"}`}>
+                <button
+                  key={genre.id}
+                  type="button"
+                  aria-pressed={genreIds.includes(Number(genre.id))}
+                  onClick={() => handleGenreChange(Number(genre.id))}
+                  className={`px-3 py-1 rounded-full border text-sm cursor-pointer ${genreIds.includes(Number(genre.id)) ? "bg-(--accent) text-white border-(--accent)" : "border-(--border)"}`}
+                >
                   {genre.genre}
                 </button>
               ))}
@@ -109,7 +154,17 @@ const ItemUpdate = ({ id, table }) => {
                 Cancel
               </Button>
 
-              <Button type="submit" disabled={loading || loadingOptions || !movieName.trim() || !publisherId || !releaseYear || !duration}>
+              <Button
+                type="submit"
+                disabled={
+                  loading ||
+                  loadingOptions ||
+                  !movieName.trim() ||
+                  !publisherId ||
+                  !releaseYear ||
+                  !duration
+                }
+              >
                 {loading ? "Adding..." : "Add movie"}
               </Button>
             </div>

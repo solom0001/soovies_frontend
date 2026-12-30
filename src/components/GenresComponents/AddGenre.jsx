@@ -1,11 +1,9 @@
 import { useState } from "react";
-import Button from "../Button/Button";
-import Modal from "../Modal/Modal";
+import Button from "../UtilityComponents/Button/Button";
+import Modal from "../UtilityComponents/Modal/Modal";
 
-const AddUser = ({ onClose, onSuccess }) => {
-  const [username, setUsername] = useState("");
-  const [email, setEmail] = useState("");
-
+const AddGenre = ({ onClose, onSuccess }) => {
+  const [genre, setGenre] = useState("");
   const [error, setError] = useState("");
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
@@ -18,14 +16,13 @@ const AddUser = ({ onClose, onSuccess }) => {
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:3000/users", {
+      const response = await fetch("http://localhost:3000/genres", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          user_name: username.trim(),
-          email: email.trim(),
+          genre: genre.trim(),
         }),
       });
 
@@ -44,14 +41,16 @@ const AddUser = ({ onClose, onSuccess }) => {
           data.details.forEach((issue) => {
             const field = issue.field.split(".")[0];
 
-            fieldErrors[field] = fieldErrors[field] ? `${fieldErrors[field]} ${issue.message}` : issue.message;
+            fieldErrors[field] = fieldErrors[field]
+              ? `${fieldErrors[field]} ${issue.message}`
+              : issue.message;
           });
 
           setErrors(fieldErrors);
           return;
         }
 
-        throw new Error(data.message || data.error || "Failed to create user");
+        throw new Error(data.message || data.error || "Failed to create genre");
       }
 
       onSuccess();
@@ -65,7 +64,8 @@ const AddUser = ({ onClose, onSuccess }) => {
 
   const errorClass = (field) => (errors[field] ? "border-red-500!" : "");
 
-  const fieldError = (field) => errors[field] && <p className="text-red-500 text-sm">{errors[field]}</p>;
+  const fieldError = (field) =>
+    errors[field] && <p className="text-red-500 text-sm">{errors[field]}</p>;
 
   const clearFieldError = (field) => {
     setErrors((prev) => ({
@@ -75,40 +75,23 @@ const AddUser = ({ onClose, onSuccess }) => {
   };
 
   return (
-    <Modal title="Add user">
+    <Modal title="Add genre">
       <form onSubmit={handleSubmit} noValidate>
-        <label htmlFor="username">Username</label>
+        <label htmlFor="genre">Genre name</label>
 
         <input
-          id="username"
+          id="genre"
           type="text"
-          placeholder="Enter username"
-          value={username}
+          placeholder="Enter genre name"
+          value={genre}
           onChange={(e) => {
-            setUsername(e.target.value);
-            clearFieldError("user_name");
+            setGenre(e.target.value);
+            clearFieldError("genre");
           }}
-          className={errorClass("user_name")}
+          className={errorClass("genre")}
         />
 
-        {fieldError("user_name")}
-
-        <label htmlFor="email">Email</label>
-
-        <input
-          id="email"
-          type="text"
-          inputMode="email"
-          placeholder="Enter email"
-          value={email}
-          onChange={(e) => {
-            setEmail(e.target.value);
-            clearFieldError("email");
-          }}
-          className={errorClass("email")}
-        />
-
-        {fieldError("email")}
+        {fieldError("genre")}
 
         {error && <p className="text-red-500">{error}</p>}
 
@@ -118,7 +101,7 @@ const AddUser = ({ onClose, onSuccess }) => {
           </Button>
 
           <Button type="submit" disabled={loading}>
-            {loading ? "Adding..." : "Add user"}
+            {loading ? "Adding..." : "Add genre"}
           </Button>
         </div>
       </form>
@@ -126,4 +109,4 @@ const AddUser = ({ onClose, onSuccess }) => {
   );
 };
 
-export default AddUser;
+export default AddGenre;

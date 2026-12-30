@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import Button from "../Button/Button";
-import Modal from "../Modal/Modal";
+import Button from "../UtilityComponents/Button/Button";
+import Modal from "../UtilityComponents/Modal/Modal";
 
 const AddMovie = ({ onClose, onSuccess }) => {
   const [movieName, setMovieName] = useState("");
@@ -20,7 +20,10 @@ const AddMovie = ({ onClose, onSuccess }) => {
   useEffect(() => {
     const fetchOptions = async () => {
       try {
-        const [publisherResponse, genreResponse] = await Promise.all([fetch("http://localhost:3000/publishers?amount=100&page=1"), fetch("http://localhost:3000/genres?amount=100&page=1")]);
+        const [publisherResponse, genreResponse] = await Promise.all([
+          fetch("http://localhost:3000/publishers?amount=100&page=1"),
+          fetch("http://localhost:3000/genres?amount=100&page=1"),
+        ]);
 
         if (!publisherResponse.ok || !genreResponse.ok) {
           throw new Error("Failed to load publishers or genres");
@@ -42,7 +45,11 @@ const AddMovie = ({ onClose, onSuccess }) => {
   }, []);
 
   const handleGenreChange = (id) => {
-    setGenreIds((prev) => (prev.includes(id) ? prev.filter((genreId) => genreId !== id) : [...prev, id]));
+    setGenreIds((prev) =>
+      prev.includes(id)
+        ? prev.filter((genreId) => genreId !== id)
+        : [...prev, id],
+    );
   };
 
   const handleSubmit = async (e) => {
@@ -81,7 +88,9 @@ const AddMovie = ({ onClose, onSuccess }) => {
           data.details.forEach((issue) => {
             const field = issue.field.split(".")[0];
 
-            fieldErrors[field] = fieldErrors[field] ? `${fieldErrors[field]} ${issue.message}` : issue.message;
+            fieldErrors[field] = fieldErrors[field]
+              ? `${fieldErrors[field]} ${issue.message}`
+              : issue.message;
           });
 
           setErrors(fieldErrors);
@@ -102,7 +111,8 @@ const AddMovie = ({ onClose, onSuccess }) => {
 
   const errorClass = (field) => (errors[field] ? "border-red-500!" : "");
 
-  const fieldError = (field) => errors[field] && <p className="text-red-500 text-sm">{errors[field]}</p>;
+  const fieldError = (field) =>
+    errors[field] && <p className="text-red-500 text-sm">{errors[field]}</p>;
 
   const clearFieldError = (field) => {
     setErrors((prev) => ({

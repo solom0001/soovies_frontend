@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Button from "../Button/Button.jsx";
+import Button from "./Button/Button.jsx";
 
 const DeleteItem = ({ id, onDelete, table, useButton = false }) => {
   const [showModal, setShowModal] = useState(false);

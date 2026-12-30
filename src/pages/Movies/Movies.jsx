@@ -1,11 +1,11 @@
 import { useOutletContext, useSearchParams } from "react-router";
-import PageHeader from "../../components/PageHeader/PageHeader";
+import PageHeader from "../../components/UtilityComponents/PageHeader/PageHeader";
 import { useEffect, useState } from "react";
-import MoviesList from "../../components/UtilityComponents/MoviesList";
+import MoviesList from "../../components/MoviesComponents/MoviesList";
 import Search from "../../components/UtilityComponents/Search";
-import Filter from "../../components/UtilityComponents/Filter";
+import Filter from "../../components/MoviesComponents/Filter";
 import Pagination from "../../components/UtilityComponents/Pagination";
-import AddMovie from "../../components/AddMovie/AddMovie";
+import AddMovie from "../../components/MoviesComponents/AddMovie";
 
 const Movies = () => {
   const [showAddMovie, setShowAddMovie] = useState(false);

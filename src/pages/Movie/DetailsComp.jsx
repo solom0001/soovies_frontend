@@ -1,7 +1,6 @@
 import { useNavigate, useOutletContext } from "react-router";
-import Button from "../Button/Button.jsx";
-import ItemUpdate from "./UpdateItem.jsx";
-import DeleteItem from "./deleteItem";
+import Button from "../../components/UtilityComponents/Button/Button";
+import DeleteItem from "../../components/UtilityComponents/DeleteItem";
 
 const Details = ({ fetchData }) => {
   const navigate = useNavigate();

@@ -1,9 +1,11 @@
 import { useState } from "react";
-import Button from "../Button/Button";
-import Modal from "../Modal/Modal";
+import Button from "../UtilityComponents/Button/Button";
+import Modal from "../UtilityComponents/Modal/Modal";
 
-const AddGenre = ({ onClose, onSuccess }) => {
-  const [genre, setGenre] = useState("");
+const AddPublisher = ({ onClose, onSuccess }) => {
+  const [publisherName, setPublisherName] = useState("");
+  const [country, setCountry] = useState("");
+
   const [error, setError] = useState("");
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
@@ -16,13 +18,14 @@ const AddGenre = ({ onClose, onSuccess }) => {
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:3000/genres", {
+      const response = await fetch("http://localhost:3000/publishers", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          genre: genre.trim(),
+          publisher_name: publisherName.trim(),
+          country: country.trim(),
         }),
       });
 
@@ -41,14 +44,18 @@ const AddGenre = ({ onClose, onSuccess }) => {
           data.details.forEach((issue) => {
             const field = issue.field.split(".")[0];
 
-            fieldErrors[field] = fieldErrors[field] ? `${fieldErrors[field]} ${issue.message}` : issue.message;
+            fieldErrors[field] = fieldErrors[field]
+              ? `${fieldErrors[field]} ${issue.message}`
+              : issue.message;
           });
 
           setErrors(fieldErrors);
           return;
         }
 
-        throw new Error(data.message || data.error || "Failed to create genre");
+        throw new Error(
+          data.message || data.error || "Failed to create publisher",
+        );
       }
 
       onSuccess();
@@ -62,7 +69,8 @@ const AddGenre = ({ onClose, onSuccess }) => {
 
   const errorClass = (field) => (errors[field] ? "border-red-500!" : "");
 
-  const fieldError = (field) => errors[field] && <p className="text-red-500 text-sm">{errors[field]}</p>;
+  const fieldError = (field) =>
+    errors[field] && <p className="text-red-500 text-sm">{errors[field]}</p>;
 
   const clearFieldError = (field) => {
     setErrors((prev) => ({
@@ -72,23 +80,39 @@ const AddGenre = ({ onClose, onSuccess }) => {
   };
 
   return (
-    <Modal title="Add genre">
+    <Modal title="Add publisher">
       <form onSubmit={handleSubmit} noValidate>
-        <label htmlFor="genre">Genre name</label>
+        <label htmlFor="publisherName">Publisher name</label>
 
         <input
-          id="genre"
+          id="publisherName"
           type="text"
-          placeholder="Enter genre name"
-          value={genre}
+          placeholder="Enter publisher name"
+          value={publisherName}
           onChange={(e) => {
-            setGenre(e.target.value);
-            clearFieldError("genre");
+            setPublisherName(e.target.value);
+            clearFieldError("publisher_name");
           }}
-          className={errorClass("genre")}
+          className={errorClass("publisher_name")}
         />
 
-        {fieldError("genre")}
+        {fieldError("publisher_name")}
+
+        <label htmlFor="country">Country</label>
+
+        <input
+          id="country"
+          type="text"
+          placeholder="Enter country"
+          value={country}
+          onChange={(e) => {
+            setCountry(e.target.value);
+            clearFieldError("country");
+          }}
+          className={errorClass("country")}
+        />
+
+        {fieldError("country")}
 
         {error && <p className="text-red-500">{error}</p>}
 
@@ -98,7 +122,7 @@ const AddGenre = ({ onClose, onSuccess }) => {
           </Button>
 
           <Button type="submit" disabled={loading}>
-            {loading ? "Adding..." : "Add genre"}
+            {loading ? "Adding..." : "Add publisher"}
           </Button>
         </div>
       </form>
@@ -106,4 +130,4 @@ const AddGenre = ({ onClose, onSuccess }) => {
   );
 };
 
-export default AddGenre;
+export default AddPublisher;

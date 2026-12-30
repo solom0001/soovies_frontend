@@ -1,10 +1,10 @@
 import { useOutletContext, useSearchParams } from "react-router";
 import { useEffect, useState } from "react";
-import PageHeader from "../../components/PageHeader/PageHeader";
-import PublishersList from "../../components/UtilityComponents/PublishersList";
+import PageHeader from "../../components/UtilityComponents/PageHeader/PageHeader";
+import PublishersList from "../../components/PublishersComponents/PublishersList";
 import Pagination from "../../components/UtilityComponents/Pagination";
 import Search from "../../components/UtilityComponents/Search";
-import AddPublisher from "../../components/AddPublisher/AddPublisher";
+import AddPublisher from "../../components/PublishersComponents/AddPublisher";
 
 const Publishers = () => {
   const { fetchData, setData, loading, error, setPath, refreshData } =

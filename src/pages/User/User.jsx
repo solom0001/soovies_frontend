@@ -1,6 +1,6 @@
 import { useParams, useOutletContext, useNavigate } from "react-router";
-import DeleteItem from "../../components/UtilityComponents/deleteItem";
-import Button from "../../components/Button/Button";
+import DeleteItem from "../../components/UtilityComponents/DeleteItem";
+import Button from "../../components/UtilityComponents/Button/Button";
 
 const User = () => {
   const { id } = useParams();
