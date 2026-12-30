@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import DeleteItem from "./DeleteItem.jsx";
+import DeleteItem from "../UtilityComponents/DeleteItem.jsx";
 import { FaExternalLinkAlt } from "react-icons/fa";
 import { IoIosArrowUp } from "react-icons/io";
 

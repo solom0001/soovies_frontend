@@ -1,6 +1,6 @@
 import { useParams } from "react-router";
 import { useOutletContext } from "react-router";
-import Details from "../../components/UtilityComponents/DetailsComp";
+import Details from "./DetailsComp";
 
 const Movie = () => {
   const { id } = useParams();

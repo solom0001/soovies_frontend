@@ -1,7 +1,7 @@
 import { useParams, useOutletContext, useNavigate } from "react-router";
 import { useEffect } from "react";
-import Button from "../../components/Button/Button";
-import DeleteItem from "../../components/UtilityComponents/deleteItem";
+import Button from "../../components/UtilityComponents/Button/Button";
+import DeleteItem from "../../components/UtilityComponents/DeleteItem";
 
 const Publisher = () => {
   const { id } = useParams();

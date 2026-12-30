@@ -1,10 +1,10 @@
 import { useOutletContext, useSearchParams } from "react-router";
 import { useEffect, useState } from "react";
-import PageHeader from "../../components/PageHeader/PageHeader";
-import UsersList from "../../components/UtilityComponents/UsersList";
+import PageHeader from "../../components/UtilityComponents/PageHeader/PageHeader";
+import UsersList from "../../components/UsersComponents/UsersList";
 import Pagination from "../../components/UtilityComponents/Pagination";
 import Search from "../../components/UtilityComponents/Search";
-import AddUser from "../../components/AddUser/AddUser";
+import AddUser from "../../components/UsersComponents/AddUser";
 
 const Users = () => {
   const { fetchData, setData, loading, error, setPath, refreshData } =

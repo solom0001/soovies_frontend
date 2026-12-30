@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 import { Outlet } from "react-router";
-import Header from "./components/Header/Header.jsx";
+import Header from "./components/UtilityComponents/Header/Header.jsx";
 import FetchUrl from "./path.js";
 
 function parseResponse(data) {

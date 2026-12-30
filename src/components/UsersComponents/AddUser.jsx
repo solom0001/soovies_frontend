@@ -1,10 +1,10 @@
 import { useState } from "react";
-import Button from "../Button/Button";
-import Modal from "../Modal/Modal";
+import Button from "../UtilityComponents/Button/Button";
+import Modal from "../UtilityComponents/Modal/Modal";
 
-const AddPublisher = ({ onClose, onSuccess }) => {
-  const [publisherName, setPublisherName] = useState("");
-  const [country, setCountry] = useState("");
+const AddUser = ({ onClose, onSuccess }) => {
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
 
   const [error, setError] = useState("");
   const [errors, setErrors] = useState({});
@@ -18,14 +18,14 @@ const AddPublisher = ({ onClose, onSuccess }) => {
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:3000/publishers", {
+      const response = await fetch("http://localhost:3000/users", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          publisher_name: publisherName.trim(),
-          country: country.trim(),
+          user_name: username.trim(),
+          email: email.trim(),
         }),
       });
 
@@ -44,14 +44,16 @@ const AddPublisher = ({ onClose, onSuccess }) => {
           data.details.forEach((issue) => {
             const field = issue.field.split(".")[0];
 
-            fieldErrors[field] = fieldErrors[field] ? `${fieldErrors[field]} ${issue.message}` : issue.message;
+            fieldErrors[field] = fieldErrors[field]
+              ? `${fieldErrors[field]} ${issue.message}`
+              : issue.message;
           });
 
           setErrors(fieldErrors);
           return;
         }
 
-        throw new Error(data.message || data.error || "Failed to create publisher");
+        throw new Error(data.message || data.error || "Failed to create user");
       }
 
       onSuccess();
@@ -65,7 +67,8 @@ const AddPublisher = ({ onClose, onSuccess }) => {
 
   const errorClass = (field) => (errors[field] ? "border-red-500!" : "");
 
-  const fieldError = (field) => errors[field] && <p className="text-red-500 text-sm">{errors[field]}</p>;
+  const fieldError = (field) =>
+    errors[field] && <p className="text-red-500 text-sm">{errors[field]}</p>;
 
   const clearFieldError = (field) => {
     setErrors((prev) => ({
@@ -75,39 +78,40 @@ const AddPublisher = ({ onClose, onSuccess }) => {
   };
 
   return (
-    <Modal title="Add publisher">
+    <Modal title="Add user">
       <form onSubmit={handleSubmit} noValidate>
-        <label htmlFor="publisherName">Publisher name</label>
+        <label htmlFor="username">Username</label>
 
         <input
-          id="publisherName"
+          id="username"
           type="text"
-          placeholder="Enter publisher name"
-          value={publisherName}
+          placeholder="Enter username"
+          value={username}
           onChange={(e) => {
-            setPublisherName(e.target.value);
-            clearFieldError("publisher_name");
+            setUsername(e.target.value);
+            clearFieldError("user_name");
           }}
-          className={errorClass("publisher_name")}
+          className={errorClass("user_name")}
         />
 
-        {fieldError("publisher_name")}
+        {fieldError("user_name")}
 
-        <label htmlFor="country">Country</label>
+        <label htmlFor="email">Email</label>
 
         <input
-          id="country"
+          id="email"
           type="text"
-          placeholder="Enter country"
-          value={country}
+          inputMode="email"
+          placeholder="Enter email"
+          value={email}
           onChange={(e) => {
-            setCountry(e.target.value);
-            clearFieldError("country");
+            setEmail(e.target.value);
+            clearFieldError("email");
           }}
-          className={errorClass("country")}
+          className={errorClass("email")}
         />
 
-        {fieldError("country")}
+        {fieldError("email")}
 
         {error && <p className="text-red-500">{error}</p>}
 
@@ -117,7 +121,7 @@ const AddPublisher = ({ onClose, onSuccess }) => {
           </Button>
 
           <Button type="submit" disabled={loading}>
-            {loading ? "Adding..." : "Add publisher"}
+            {loading ? "Adding..." : "Add user"}
           </Button>
         </div>
       </form>
@@ -125,4 +129,4 @@ const AddPublisher = ({ onClose, onSuccess }) => {
   );
 };
 
-export default AddPublisher;
+export default AddUser;
